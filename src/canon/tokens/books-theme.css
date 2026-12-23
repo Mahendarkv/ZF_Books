@@ -1,0 +1,92 @@
+/* ============================================================================
+   LAYER 4b — BOOKS' BRANDING THEMES  (hand-written; var() only, zero hex)
+   ----------------------------------------------------------------------------
+   Settings → Organization → Branding lets a Books user pick an Appearance (Dark
+   Pane / Light Pane) and an Accent Color (Blue / Green / Red / Yellow). Books
+   applies them by swapping CSS variables on the app root (zohobooks_web
+   unified-theme.scss `:root` / `[light-mode='true']`, `--primary-color` from
+   theme-selection.js's UnifiedThemeHash). The canon does the same: the app sets
+   `data-accent` and `data-appearance` on <html>, and the roles below are
+   re-valued there. Because theme.css is `@theme inline`, every utility reads
+   `var(--zf-color-…)` at use, so a scoped re-value repaints live.
+
+   `:root[…]` rather than `[…]`: it must out-rank semantic.css's `:root` block
+   whatever the import order.
+
+   Blue is the default and needs no block. The canon's `primary/*` stays the
+   canon blue under Blue — Books' #408DFB lives on the Books-frame roles that
+   alias `frame/azure`, all listed here so one accent moves all of them.
+   ========================================================================= */
+
+/* ── ACCENT — every role that is Books' `--primary-color` ─────────────────── */
+
+:root[data-accent='green'] {
+  --zf-books-accent: var(--zf-frame-jade);
+}
+:root[data-accent='red'] {
+  --zf-books-accent: var(--zf-frame-coral);
+}
+:root[data-accent='yellow'] {
+  --zf-books-accent: var(--zf-frame-tangerine);
+}
+
+:root[data-accent='green'],
+:root[data-accent='red'],
+:root[data-accent='yellow'] {
+  /* Books' `.btn-primary` is `--primary-color` with no hover step. */
+  --zf-color-primary-default: var(--zf-books-accent);
+  --zf-color-primary-hover: var(--zf-books-accent);
+  --zf-color-primary-active: var(--zf-books-accent);
+  /* The frame: the current page, the + tile, the open tab, the settings rail. */
+  --zf-color-nav-item-current: var(--zf-books-accent);
+  --zf-color-chrome-create: var(--zf-books-accent);
+  --zf-color-tab-indicator: var(--zf-books-accent);
+  --zf-color-settings-back-hover: var(--zf-books-accent);
+  --zf-color-settings-link-current: var(--zf-books-accent);
+  --zf-color-homehead-tab-bar: var(--zf-books-accent);
+  /* Menus and pickers: the highlighted row, its tick, the open field's edge. */
+  --zf-color-picker-active: var(--zf-books-accent);
+  --zf-color-dropdown-active: var(--zf-books-accent);
+  --zf-color-dropdown-tick: var(--zf-books-accent);
+  --zf-color-dropdown-focus-edge: var(--zf-books-accent);
+  --zf-color-quickcreate-plus-hover: var(--zf-books-accent);
+  --zf-color-orgswitch-tick: var(--zf-books-accent);
+  --zf-color-profile-tile-hover-edge: var(--zf-books-accent);
+  /* Pages: Getting Started, Recent Updates, Reports, the preference forms. */
+  --zf-color-gs-current: var(--zf-books-accent);
+  --zf-color-update-button: var(--zf-books-accent);
+  --zf-color-reports-accent: var(--zf-books-accent);
+  --zf-color-pref-focus: var(--zf-books-accent);
+  --zf-color-theme-selected: var(--zf-books-accent);
+  --zf-color-theme-menu: var(--zf-books-accent);
+}
+
+/* ── APPEARANCE — Books' Light Pane ──────────────────────────────────────────
+   unified-theme.scss `[light-mode='true']`: the top band turns dark (#21263C,
+   #F0F0F0 text, white glyphs, a #333850 search field) and the sidebar turns
+   light (#F7F7FE, #181C2E text, #4C526C glyphs, #EAEAFB hover). The right
+   tool rail is NOT themed (its own `chrome/rail-surface`). Dark Pane is the
+   default and needs no block. */
+:root[data-appearance='light'] {
+  --zf-color-nav-surface: var(--zf-frame-haze);
+  --zf-color-nav-text: var(--zf-frame-midnight);
+  --zf-color-nav-text-secondary: var(--zf-frame-ink);
+  --zf-color-nav-item-hover: var(--zf-frame-wisp);
+  --zf-color-nav-item-pressed: var(--zf-frame-periwash);
+  --zf-color-nav-add-surface: var(--zf-frame-periwash);
+  --zf-color-nav-brand-surface: var(--zf-frame-navy);
+  /* Books' light-mode logo corner: the band is the top band's #21263C on a
+     #181C2E container with a #181C2E right edge, so it reads as part of the
+     dark bar — not a dark tab hanging over the light sidebar. */
+  --zf-color-nav-brand-well: var(--zf-frame-midnight);
+  --zf-color-nav-border: var(--zf-frame-midnight);
+  --zf-color-chrome-surface: var(--zf-frame-navy);
+  --zf-color-chrome-text: var(--zf-frame-smoke);
+  --zf-color-chrome-icon: var(--zf-base-white);
+  --zf-color-chrome-raised: var(--zf-frame-charcoal);
+  --zf-color-chrome-border: var(--zf-frame-iron);
+  --zf-color-chrome-edge: var(--zf-frame-midnight);
+  --zf-color-chrome-divider: var(--zf-frame-dimgrey);
+  --zf-color-chrome-item-hover: var(--zf-frame-charcoal);
+  --zf-color-chrome-item-pressed: var(--zf-frame-charcoal);
+}

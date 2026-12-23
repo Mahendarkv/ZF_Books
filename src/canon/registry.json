@@ -1,0 +1,2367 @@
+{
+  "$comment": "THE CANON — the component list. Hand-authored: this is the file you edit when a component is added, promoted or retired. docs/COMPONENTS.md is generated from it (npm run canon:docs), and scripts/check-boundaries.mjs cross-checks it against the real exports and the folders on disk, so it cannot drift out of sync with reality.",
+  "components": [
+    {
+      "name": "Stack",
+      "category": "primitive",
+      "status": "stable",
+      "use": "Vertical spacing between elements. Use instead of margins or space-y-*.",
+      "props": {
+        "gap": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8",
+          "10",
+          "12",
+          "16",
+          "20"
+        ],
+        "align": [
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "justify": [
+          "start",
+          "center",
+          "end",
+          "between"
+        ],
+        "grow": "boolean — fill the flex parent and allow inner scrolling"
+      },
+      "source": "md §1.6 — gaps are steps on the 2px scale, not t-shirt sizes."
+    },
+    {
+      "name": "Inline",
+      "category": "primitive",
+      "status": "stable",
+      "use": "Horizontal row of elements — toolbars, cell contents, button groups.",
+      "props": {
+        "gap": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8",
+          "10",
+          "12",
+          "16",
+          "20"
+        ],
+        "align": [
+          "start",
+          "center",
+          "end",
+          "baseline",
+          "stretch"
+        ],
+        "justify": [
+          "start",
+          "center",
+          "end",
+          "between"
+        ],
+        "wrap": "boolean",
+        "grow": "boolean — fill remaining width, lets children truncate"
+      },
+      "source": "md §1.6"
+    },
+    {
+      "name": "Text",
+      "category": "primitive",
+      "status": "stable",
+      "use": "All text. Pick a size, a weight and a tone; never set a font size or colour on a screen.",
+      "props": {
+        "size": "display · title-lg · title · heading · subheading · body-lg · body · body-sm · label · caption · overline. `body-lg` is 14/20 — a retired size re-entered by declaration for the tab label; the ramp otherwise jumps 13 to 16",
+        "weight": [
+          "regular",
+          "medium",
+          "semibold",
+          "bold"
+        ],
+        "tone": [
+          "default",
+          "secondary",
+          "tertiary",
+          "placeholder",
+          "disabled",
+          "inverse",
+          "link",
+          "success",
+          "warning",
+          "danger",
+          "info"
+        ],
+        "as": "ElementType — override the tag without changing the look",
+        "truncate": "boolean — single line with ellipsis"
+      },
+      "source": "md §1.4 — 13 roles from 1,306 measured nodes. variant and tone are separate axes."
+    },
+    {
+      "name": "Surface",
+      "category": "primitive",
+      "status": "stable",
+      "use": "Any card, panel or region needing a background, border, radius or shadow.",
+      "props": {
+        "tone": [
+          "canvas",
+          "default",
+          "raised",
+          "sunken",
+          "hover",
+          "pressed",
+          "selected",
+          "disabled",
+          "inverse",
+          "band"
+        ],
+        "pad": [
+          "0",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8",
+          "10",
+          "12"
+        ],
+        "radius": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "2xl",
+          "full"
+        ],
+        "border": [
+          "none",
+          "default",
+          "hover",
+          "strong",
+          "divider"
+        ],
+        "elevation": [
+          "none",
+          "raised",
+          "popover",
+          "modal",
+          "drawer"
+        ],
+        "grow": "boolean"
+      },
+      "source": "zf-colours.md §3 surface/* · zf-design-cannon.md §1.5 radius · open item 13 elevation"
+    },
+    {
+      "name": "Icon",
+      "category": "primitive",
+      "status": "stable",
+      "use": "Every icon in the product. One 16x16 glyph, slot size and colour by token.",
+      "props": {
+        "name": "IconName — one of 38 names in icons/paths.ts",
+        "size": "caret 7.5 · xs 12 · sm 14 · md 16 · lg 20 · xl 24. `caret` is the one value OFF the ramp and is a CONTROL DECORATION, not a glyph slot: caret-down-bold's ink nearly fills its 24 viewBox, so the slot is the arrow, and at xs it draws a 12px arrow that competes with the label beside it. Not 'the size below xs' — do not reach for it for glyphs",
+        "tone": [
+          "inherit",
+          "default",
+          "subtle",
+          "disabled",
+          "inverse",
+          "primary",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "label": "string — accessible name. Omit for decorative; REQUIRED on an icon-only control."
+      },
+      "source": "md §1.7 — glyph authored at 16, slot is per-component (open item 13). 34 of 38 names await Figma export."
+    },
+    {
+      "name": "Banner",
+      "category": "feedback",
+      "status": "stable",
+      "use": "One line saying what just happened, at the top of the thing it happened to.",
+      "props": {
+        "tone": "danger | warning | success | info (default). Each gets its own SHAPE as well as its own colour",
+        "children": "the message. One line",
+        "onDismiss": "renders the ✕ at 24 — the glyph is 16 and 2.5.8 asks for 24. Omit for a banner the user cannot get rid of"
+      },
+      "source": "No md. §2.13.2: every tone gets its own shape, not just its own colour — 1.4.1, because a banner distinguished only by being red is one a colour-blind user cannot tell from the green one. role=\"alert\" for danger and warning (assertive: a failed submit has to interrupt, the user pressed the button and is already looking elsewhere), role=\"status\" otherwise (a success note must not cut across whatever they moved on to). Measured: every {family}/text on its own {family}/subtle is past 6:1 — danger 6.32, warning 7.03, success 7.47, info 6.12."
+    },
+    {
+      "name": "StatusBadge",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Read-only label for the current state of a record. Table cells, list rows, detail headers, cards. Never interactive.",
+      "props": {
+        "status": [
+          "success",
+          "accepted",
+          "approved",
+          "submitted",
+          "in-progress",
+          "pending",
+          "overdue",
+          "cancelled",
+          "failed",
+          "draft",
+          "void",
+          "inactive",
+          "expired",
+          "unclassified"
+        ],
+        "emphasis": [
+          "default",
+          "solid"
+        ],
+        "children": "ReactNode — the visible label, and the only thing carrying the meaning"
+      },
+      "source": "md §2.1 — 28 variants (14 states x 2 emphases), complete matrix. Colour pairs generated into tokens/badge.css and verified against §2.1.6."
+    },
+    {
+      "name": "FeatureBadge",
+      "category": "data-display",
+      "status": "stable",
+      "use": "\"This part of the product is new\", beside the thing that is. Never interactive. NOT StatusBadge: that one describes the state of a RECORD and its fourteen statuses are positions in a workflow ladder, which \"New\" has no place in.",
+      "props": {
+        "icon": "IconName — optional leading glyph. `sparkle` is what the reference draws. Decorative: the label carries the meaning, so the glyph gets no accessible name",
+        "children": "ReactNode — the visible label (\"New\", \"Beta\", \"Early access\"), and the only thing carrying the meaning"
+      },
+      "source": "The one badge that INVERTS. surface/inverse + text/inverse, because its job is to out-read a card of pale panels and the sixteen status tints are all pale by design. Reuses chrome/badge and radius/sm so two badges on one line cannot differ in height."
+    },
+    {
+      "name": "DescriptionList",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A record's fields as label/value pairs — the body of a detail view. One label column width down the whole list, so every value starts at the same x.",
+      "props": {
+        "items": "DescriptionListItem[] — { id?, label, value }. `value` takes a node, so a StatusBadge or a danger-toned date is a value like any other",
+        "layout": "inline (default — label beside value, sharing chrome/field-label at 140px) | stacked (label above, for a column too narrow to give 140px away)",
+        "gap": "4 | 5 | 6 | 8 — the rhythm between pairs"
+      },
+      "source": "No md on disk. It is a <dl> and that is the information: same pixels as two columns of divs, different content — a screen reader announces the PAIR rather than eleven labels followed by eleven unattached numbers. The row is a <div> inside the <dl> (an HTML5 allowance made for exactly this) because otherwise the flex container is the <dl> and every dt and dd becomes its own flex item, laying eleven pairs out as one ribbon. chrome/field-label is the only geometry it invents: 140px, text-fitted, named per §1.6.3 so two detail views cannot disagree. No columns prop — a second column inside the narrow half of a split view is how the label width stops being one width."
+    },
+    {
+      "name": "Button",
+      "category": "action",
+      "status": "stable",
+      "use": "Every button. The label is the children; omit them and it is icon-only, which is Figma’s separate \"Button Icons\" set collapsed into this one.",
+      "props": {
+        "intent": [
+          "default",
+          "success",
+          "warning",
+          "danger",
+          "neutral"
+        ],
+        "emphasis": [
+          "primary",
+          "secondary",
+          "tertiary"
+        ],
+        "size": [
+          "lg",
+          "md",
+          "sm"
+        ],
+        "icon": "IconName — leading glyph. Defaults to none",
+        "iconRight": "IconName | ReactNode — trailing glyph. A name takes the button's own slot (16/14/12 by size); pass a node to choose the slot yourself, which a dropdown caret needs: size=\"caret\" is 7.5 and no button slot goes below 12",
+        "label": "string — REQUIRED when there are no children, or it announces as \"button\"",
+        "type": "button · submit · reset. Defaults to \"button\" so it cannot submit a form by accident",
+        "disabled": "boolean — one appearance for every intent x emphasis, EXCEPT tertiary: a filled grey box with a grey border is the disabled form of a control that has a box, and a text button does not, so disabling it would give it a frame it never has when enabled"
+      },
+      "source": "zf-button.md — 4 Figma sets, 208 variants. Button + Button Icons collapse here (same HTML); Hyperlink and Split Button are separate components. State is native pseudo-classes, not a prop."
+    },
+    {
+      "name": "Radio",
+      "category": "form",
+      "status": "stable",
+      "use": "Single-select control — exactly one option in a group may be chosen. The control only: 12×12, no label, no hit area. Wrap it in a <label> inside a <fieldset>.",
+      "props": {
+        "error": "boolean — validation failure, independent of selection. Ignored when disabled (§3)",
+        "checked": "boolean — native",
+        "disabled": "boolean — native",
+        "name": "string — native; a shared name is what gives arrow-key navigation"
+      },
+      "source": "zf-radio.md — 16 combinations, 10 in Figma. State and Is Active are pseudo-classes, so `error` is the only prop and all 16 exist by construction. Selection is a 3px ring with a 6px core: NO CENTRE DOT (§9)."
+    },
+    {
+      "name": "RadioGroup",
+      "category": "form",
+      "status": "stable",
+      "use": "One choice from a few, all visible. The part that makes Radio a usable control — a bare radio has no label, so it is a 12px dot nobody can click.",
+      "props": {
+        "label": "the QUESTION, rendered as the <legend>",
+        "options": "RadioGroupOption[] — { value, label, disabled? }",
+        "value / onChange": "controlled",
+        "layout": "inline (default, two or three short answers) | stacked",
+        "hideLabel": "legend visually hidden — only when a label beside the group already asks the question",
+        "required / disabled / error": ""
+      },
+      "source": "No md. A <fieldset>, because the legend is the QUESTION and each label is an ANSWER — without it a screen reader says 'Yes, radio button, 1 of 2' and never says what Yes is answering, which for 'Installation Required' is the whole content of the question. The UA fieldset's groove and padding are cancelled before it can sit in a form row. The whole label is the target, not the 12px dot — 2.5.8. Not a Select while the options are few enough to compare at a glance; the line is roughly five."
+    },
+    {
+      "name": "OptionCardGroup",
+      "category": "form",
+      "status": "stable",
+      "use": "One choice from a few, drawn as CARDS rather than dots — an option with a description, or a scannable grid of tiles. A real fieldset of radios, so one Tab stop, arrow-key navigation and \"1 of 7\" all hold. Use RadioGroup when the answer is two words and fits beside a dot.",
+      "props": {
+        "label": "the QUESTION, rendered as the <legend>",
+        "options": "OptionCardItem[] — { value, title, description?, icon?, disabled? }. `description` is IGNORED in `grid`: a tile is three words wide, and absent prose is easier to notice in review than clipped prose",
+        "value / onChange": "controlled",
+        "layout": "stacked (default — full-width rows) | columns (two equal-width cards that retain descriptions) | grid (reflowing tiles, glyph over label, centred). Wizard's model: one control, one array, the presentation as a prop",
+        "empty": "ReactNode — rendered in place of the options when there are none, e.g. a tile grid filtered to nothing",
+        "hideLabel / required / disabled / name": ""
+      },
+      "source": "Not a clickable-card component, and the difference is invisible in a screenshot: a grid of buttons is all in the tab order, none of them is \"1 of 7\", and nothing says only one may be chosen. Selected is marked by the BORDER plus a check, never by fill alone — the border is what survives forced-colors."
+    },
+    {
+      "name": "Field",
+      "category": "form",
+      "status": "stable",
+      "use": "The whole form field — label, required marker, input, help/error message. USE THIS ONE (§1). It owns the aria wiring that Figma cannot express.",
+      "props": {
+        "label": "string — REQUIRED",
+        "required": "boolean — asterisk + aria-required",
+        "message": "string — help text, or the error text",
+        "showMessage": "boolean — IGNORED when error is set; an error message is never optional (§2.1)",
+        "error": "boolean",
+        "disabled": "boolean",
+        "…": "every InputField prop is forwarded"
+      },
+      "source": "zf-input-field.md §2 — `zf-field`. 9 Figma variants; State is pseudo-classes so only `error` survives."
+    },
+    {
+      "name": "InputField",
+      "category": "form",
+      "status": "stable",
+      "use": "The input box only. Reach for `Field` instead unless you genuinely need a bare box — a table inline-edit cell, a toolbar search.",
+      "props": {
+        "error": "boolean — ignored when disabled (§5)",
+        "icon": "IconName — 16×16, off by default",
+        "iconRight": "IconName — off by default",
+        "disabled": "boolean — native",
+        "format": "text (default) | numeric | decimal | tel | date. What the field accepts, filtered on CHANGE so typing, pasting, drag-drop and autofill are all covered and a controlled caller receives the cleaned value. `date` also MASKS: 22032026 becomes 22/03/2026, with the separator added only when a digit FOLLOWS it — append it eagerly and backspace becomes a trap, the user deletes the slash and the mask puts it straight back. The caret is preserved by counting DIGITS, not characters, because the mask adds and removes separators around it. NEVER type=\"number\" (a scroll wheel silently changes the value, leading zeros are dropped, spinners are unstyleable, and 1e5 is a 'valid number') and never type=\"date\" (the picker is painted by the OS, its displayed format follows the browser LOCALE so the same value reads 22/03 to one user and 03/22 to another, and its value is ISO — a second format for every consumer to convert)."
+      },
+      "source": "zf-input-field.md §3 — `Input Field/States`. 18 Figma variants collapse to 2: `States` are pseudo-classes and `Content` (placeholder vs value) is native `::placeholder`."
+    },
+    {
+      "name": "Textarea",
+      "category": "form",
+      "status": "stable",
+      "use": "The multi-line InputField. Same border, radius, ring, disabled treatment and placeholder role; sized in rows rather than by a height, and vertically resizable.",
+      "props": {
+        "rows": "starting height in LINES (default 3). The native attribute, so the browser does the arithmetic against the font actually rendering",
+        "error": "border AND ring both danger/default, 6.09:1 — matching InputField",
+        "disabled": "also removes the resize grip"
+      },
+      "source": "No md — it inherits zf-input-field.md through InputField and nothing is measured twice. py-control-pad is (chrome/control - body line-height) / 2 = 7, the SAME token FormRow uses for its label offset, so a one-row textarea is exactly an input's height and its first line sits where an input's value does. resize: VERTICAL — not none, because a user with six lines in a three-line box has a good reason to want to see them and the grip is the only fix they have; not both, because horizontal resize breaks the grid, the control being 3 of 12 columns less the 30px inset and a dragged width putting this field's trailing edge where no other field's is."
+    },
+    {
+      "name": "Checkbox",
+      "category": "form",
+      "status": "stable",
+      "use": "Multi-select control with an indeterminate state for partly-selected parents. Omit `label` for the bare box — the table select-row cell.",
+      "props": {
+        "selection": [
+          "unchecked",
+          "checked",
+          "indeterminate"
+        ],
+        "onSelectionChange": "(next) => void — a mixed parent resolves, never cycles back to mixed",
+        "label": "string — omit for the bare box. The label is the hit area and the only thing that makes 2.5.8 pass",
+        "description": "string",
+        "error": "boolean — ignored when disabled",
+        "errorMessage": "string",
+        "disabled": "boolean",
+        "name": "string",
+        "value": "string",
+        "tag": "string — a short qualifier after the label ('Always on'). Stays text/secondary when disabled, because it explains the lock. Inside the <label>, so it joins the accessible name",
+        "locked": "boolean — on and unchangeable because it comes with something else (\"Read\" comes with MCP). Disabled to the control, but the label and description keep their normal inks; say why in `tag`",
+        "appearance": "'default' | 'option' — option: Books' permission-list row, label medium, description text/tertiary"
+      },
+      "source": "zf-checkbox.md — 24 valid combinations, 15 in Figma. One Selection enum, not two booleans (§2.1). All 12 error combinations exist. `surface/default` fill fixes the dark-mode white block (§4.2). THE BOX IS 14, not §3.1's measured 12 — a design decision of 28 Aug 2026, held in `chrome/checkbox` because `spacing 14` is a RETIRED value that npm run check rejects inside --zf-space-*. §3.1's own note says Figma's 1px CENTER stroke rendered the 12px box at 13, so the measured 12 was a box-sizing artefact rather than what anyone saw. Radio is still 12 and now visibly disagrees — flagged, not changed."
+    },
+    {
+      "name": "Toggle",
+      "category": "form",
+      "status": "stable",
+      "use": "Binary switch that takes effect immediately — flipping it IS the action, so there is no Save. Needs no form submit; use Checkbox if it does.",
+      "props": {
+        "checked": "boolean",
+        "onCheckedChange": "(next: boolean) => void",
+        "label": "string — REQUIRED. The label is the hit area and the only thing that makes 2.5.8 pass",
+        "size": [
+          "md",
+          "sm"
+        ],
+        "error": "boolean — a persistent ring, not a focus treatment",
+        "errorMessage": "string",
+        "disabled": "boolean",
+        "name": "string"
+      },
+      "source": "zf-toggle.md rev 2 — option A: the off track darkens to neutral/1100 (4.52:1 both boundaries). A knob border fails at 2.95. role=\"switch\". Error renders at rest, outside the track."
+    },
+    {
+      "name": "Pill",
+      "category": "action",
+      "status": "stable",
+      "use": "A filter chip — a toggle that switches a list or table between subsets. Multiple can be on at once. Not a button, not a badge, not a tab.",
+      "props": {
+        "label": "string — truncates at 20 characters with a real ellipsis",
+        "selected": "boolean — becomes aria-pressed, which IS the styling hook (§8)",
+        "onSelectedChange": "(next: boolean) => void",
+        "icon": "ReactNode — optional, render at 16px",
+        "disabled": "boolean"
+      },
+      "source": "zf-pill.md — 8 of 8 variants, 34 of 34 paints on semantic roles. Selected fill is primary/selected (5.48:1), not primary/default (4.32, fails). Resting border left at border/default and flagged: rebinding to border/control flattens hover to 1.05:1 (§4.4a)."
+    },
+    {
+      "name": "Wizard",
+      "category": "navigation",
+      "status": "stable",
+      "use": "A stepper — where the user is in a multi-step flow. Three orientations from one steps array; Figma’s two step atoms are collapsed into one presentation variant.",
+      "props": {
+        "steps": "Step[] — { id, label, description?, state, clickable? }. `description` is a second line under the label and works in BOTH orientations. It costs two alignment fixes, both invisible until a description exists and then wrong everywhere: the label centres against the marker inside its own 24-tall line box rather than against the two-line block, and the connector is pinned to the marker's centre (mt-6, half the marker) rather than riding items-center on the row — which is the same place ONLY while every step is exactly one marker tall.",
+        "orientation": [
+          "horizontal",
+          "vertical",
+          "tabs"
+        ],
+        "onStepClick": "(id: string) => void",
+        "label": "string — REQUIRED; an unlabelled <ol> of steps announces as a bare list"
+      },
+      "source": "zf-wizard.md — 3 Figma sets, 19 variants. §7: one atom, not two. §2.1: a completed card was indistinguishable from an upcoming one (1.00:1, same variable) — fixed with a success/default tick. Borders bound to border/control, the one component where the rebind has no side effect (§4.4)."
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "status": "stable",
+      "use": "One record, several views of it. A 40px strip with a 2px selected indicator, one tab stop, and a trailing slot on the same baseline for a control that acts on whichever tab is open.",
+      "props": {
+        "items": "TabItem[] — { id, label, badge?, disabled? }. A disabled tab is SKIPPED by the arrows, not focused-and-inert: a tab is a destination, and arrowing onto one you cannot open is a dead end",
+        "value / onChange": "controlled. Selection follows focus, which is the APG default for a panel that is cheap to render",
+        "label": "names the tablist. Required",
+        "trailing": "a control on the strip's baseline — a Segmented view switch, a filter. Outside the arrow-key model on purpose: it is not a tab",
+        "children": "the panel. One node; the caller decides what the active tab renders",
+        "inset": "section (default, space/15 = 30 — for a card that is pad={0} so the strip's rule can reach its edges) | none (flush — for a container that has already inset its content). At `section` inside a creation-page body the tabs sat 30 further in than the form labels above them and the shared baseline started in the wrong place.",
+        "item.icon": "IconName before the label — decorative, inherits the tab's colour (Books' ✧ on Zia's Summary)",
+        "labels": "'weighted' | 'plain' | 'quiet' — weighted: selected semibold; plain: all regular, the bar alone marks it (Books' Home tabs); quiet: selected medium text/default, the rest tab/text (Books' settings sub-tabs). plain and quiet draw Books' tab/indicator bar",
+        "size": "'sm' | 'md' | 'lg' — sm 13 (Books' settings sub-tabs), md 14 (a strip inside a card, the default), lg 18 (a strip that is the page's navigation)"
+      },
+      "source": "No md on disk — measured off the reference and built to the ARIA tabs pattern. GEOMETRY: strip pt-10 (20, space/10) and px-section (30); the tab is its label plus pb-6 (12) with NO inline padding and NO fixed height, so the indicator is exactly the width of the word it underlines and the 12 is a real 12 from line box to rule — inside a fixed height, items-center would add half the leftover leading and render it as 16+. The 16 between tabs is a gap on the tablist, one number rather than two 8s meeting. THE RULE is on an INNER element so it starts at the first tab: a border-b on the padded element spans its padding box and reads as the card being divided in two rather than as the tabs having a baseline. THE INDICATOR is 3 with radius/xs (2) on its TOP corners and bottom:-1px, which puts its lower edge level with the rule's — the two are one line, not two that failed to meet, and the bottom corners stay square because they sit inside the rule. It is absolute, so a selected tab is not 3px taller than its neighbours. THE ROW is items-START so the TABLIST owns its height: under items-stretch the trailing wrapper's own natural height set it instead, the rule dropped and the bar stopped short of it. The trailing wrapper is h-tab-label, pointing at --zf-text-body-lg-line-height — the same declaration the label reads — so a taller control centres on the label's line box by reference rather than by a matching number. COLOUR: selected is text/default (15.15) and SEMIBOLD, hover is primary/text (5.92 — not primary/default's 4.32, which fails 1.4.3 for 14px text), rest is text/secondary (6.79). Black-and-semibold says 'you are here', blue says 'you could go here'. The indicator stays primary/default: a graphic answering 1.4.11's 3:1, not text. The count is a 20-tall pill — surface/pressed with text/secondary at rest (5.68 / 8.15), primary/HOVER with primary/on-primary when selected (5.48 / 8.62; primary/default would be 4.32 and fail for a 12px number). TYPE: labels are 14/20 (body-lg), a RETIRED size re-entered on purpose and declared in check-boundaries.mjs's RETIRED_EXCEPTIONS — on the type scale so Text can express it and the one-line-height rule still applies. The ramp jumps 13 to 16 and a tab sits between: 13 reads as clickable body text, 16 competes with the section heading. Because the weight changes on select and semibold is wider than medium, a hidden semibold copy reserves the width so selecting a tab cannot shove its neighbours under the pointer that just clicked. BEHAVIOUR: one tab stop (arrows between, Tab past), the panel aria-labelledby its tab and the tab aria-controls its panel, selection following focus, and the panel at tabIndex=0 so Tab lands IN a read-only record view instead of skipping it. No vertical orientation — that is a different keyboard model and therefore a different component."
+    },
+    {
+      "name": "CreatePage",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The scrolling body and action footer of a new-record page. The body is the ONLY scroller and carries the 12-column grid context; the 72px footer never moves.",
+      "props": {
+        "children": "the form. Scrolls.",
+        "footer": "Save then Cancel — §7.1 puts the primary first",
+        "reserveEndLane": "reserve the 30px trailing lane a ProductTable's delete controls hang in. zf-product-table.md §2.1: a body at 20/20 clips that control by 10 and 62% of the target becomes unhittable — amend the host, never shrink the lane. It is a MODE of the page, not a tweak: §2.2 defines the column as (W - 20 - 30) / 12 when a product table is present, so the grid follows.",
+        "aside": "a DOCKED column beside the form (the bill's attachment panel). Not SidePanel — that is a viewport-fixed <dialog> that slides over the page and traps focus; this is part of the page and owns its own scroller"
+      },
+      "source": "ZF-CREATE-PAGE.md §2. The header is a SIBLING, not a child: AppShell owns the page shell and PageHeader owns its own 64 and flex-none, so nesting it would give the page two components that both think they are the frame. px-10 (20) and NO GUTTER — the 30px input inset and the slack column do all the separating, so a column is a pure twelfth of the content box and the arithmetic is (W-40)/12. Add a gutter and every number in §2's table changes. container-type: inline-size is set here so the reflow queries measure the FORM's width, not the viewport's — behind a 220 rail that is a 220px difference and a viewport query stacks at the wrong moment in both directions."
+    },
+    {
+      "name": "FormSection",
+      "category": "form",
+      "status": "stable",
+      "use": "Two halves of six columns, rows at space/12, a 1px bottom divider. Children fill the left half top-to-bottom, then the right.",
+      "props": {
+        "children": "rows for the left half",
+        "trailing": "rows for the right half. Omit for a single-column section",
+        "last": "no divider — a rule with nothing under it is the line the source drew twice",
+        "dividerGap": "default (§2's 32 of block-end padding, with the space BELOW left to whatever follows) | tight (chrome/form-divider — 25 — on BOTH sides, owned here rather than split between this component and the caller's gap: a rule with 25 above and 32 below is not a divider, it is a divider that has slipped, and two owners is how that happens). 25 is ODD, so it is not a step and never can be — this scale is 2N — which makes it component geometry by the same test as chrome/card's 10.",
+        "full": "rows that run across all twelve columns, after both halves. A FormRow span=\"full\" MUST go here and not in `children`: its col-span-full needs a grid to span and the halves are flex columns, so in `children` the span is inert, 2fr 9fr 1fr resolves inside the half, and the label track comes out at HALF the width every other row has — the label then overflows it and the control starts left of every control above it, which is the one thing §4.1's fixed track exists to prevent."
+      },
+      "source": "ZF-CREATE-PAGE.md §2. What separates the halves is NOT a gap: it is the left half's slack column plus the right half's label column, 330 of empty and label the grid produces for free. A column-gap would make a column stop being a pure twelfth and §2's whole table would be wrong by its width — hence gap-x-0, stated rather than omitted. Each half is its own column flow so DOM order IS reading order: 2.4.3, and grid-auto-flow: column would produce exactly the zig-zag it forbids."
+    },
+    {
+      "name": "FormRow",
+      "category": "form",
+      "status": "stable",
+      "use": "One form row: label 2 columns, control 3 columns less a 30px trailing inset, slack 1. 2 + 3 + 1 = 6, the columns a half owns.",
+      "props": {
+        "label": "the field label. Never truncated — it wraps and the row grows",
+        "required": "draws the asterisk AND passes `required` to the control",
+        "span": "half (default) | full — the same 2+3+1 shape across all twelve",
+        "children": "(props: { id, required, error, describedBy }) => ReactNode. A render prop so <label for> points at something that exists, and so the control gets everything it needs to be correctly associated AND correctly announced",
+        "error": "the validation message, or nothing. Present means the row is in error. It renders as a GLYPH in the 30px trailing gutter the row already reserves — NOT as a line of text under the control, which adds ~18px to the row the moment it appears and takes it away the moment it is fixed, so a form being corrected jumps under the hand doing the correcting, once per keystroke under live validation. The message still exists in sr-only and aria-describedby points at it, so a screen reader reads the field, then 'invalid', then the reason; the glyph is aria-hidden with a `title` for pointers. WHAT THIS GIVES UP: a sighted keyboard user gets the border, the glyph and the page's Banner but not this field's sentence — which is why the banner must say what to DO, not just that something failed. zf-radio.md §8 still holds: a red border alone is not enough, and the row owns aria-invalid, aria-describedby and the message id together because a caller wiring them by hand will wire two. §5.1: the LABEL never turns red.",
+        "id": "override the generated id. Only needed when something outside the row must find the control — moving focus to the first invalid field on submit is the case it exists for"
+      },
+      "source": "ZF-CREATE-PAGE.md §3. THE TRACK IS FIXED AND THE LABEL HUGS — §4.1's finding: making the label FILL its 2-column track pushed the asterisk to the far edge of the column, yards from the word. Track 2fr never moves so every input starts on column 3; label is max-content capped at the track so the asterisk lands beside the last word. Measured at a 220 track, the control starts at 220 for a 53px label, a 117px label and one clamped and wrapped. The label's FIRST line centres on the control at calc((chrome/control - 20)/2) = 7 — derived, not a token, so it self-corrects where Figma carries a literal 7 in 34 instances. Verified against our own tokens: THREE control heights and nothing relates them — input 34, button-lg 32, toolbar item 28 (§7 decision 2). §5.1: the source colours the whole required label red, which spends the error colour on a resting state and makes 'required' a colour difference (1.4.1); here only the mark is danger/default and aria-required does the work."
+    },
+    {
+      "name": "Select",
+      "category": "form",
+      "status": "stable",
+      "use": "Choose one value from a list. Drawn as an InputField — same 34 box, border, radius and ring — so a select and a text field on one form row are the same control with a caret.",
+      "props": {
+        "options": "SelectOption[] — { value, label, media?, disabled? }. `media` is a thumbnail beside the label, rendered in the list AND in the trigger once chosen: a picture that identifies an option must still identify it after you have picked it, or it is a decoration on a menu. A ReactNode and not a `src`, because some products have photographs, some initials, some a category icon — this component should not have an opinion about which. A disabled option is announced and skipped by the arrows",
+        "value / onChange": "controlled. '' for none",
+        "placeholder": "shown when nothing is chosen, in text/tertiary (4.52) — never text/placeholder, which is 2.85 and below what 1.4.3 asks of text",
+        "id": "wired by FormRow so <label for> points at the trigger",
+        "ariaLabel": "only when no visible <label for> points at it",
+        "required / disabled / error": "`error` — named to match InputField and Textarea, NOT `invalid`. Three controls on one form row must not need three words for one state: the wrong one is a silent no-op, because an unknown prop on a component that spreads nothing simply vanishes. It recolours the border AND the ring to danger/default.",
+        "ariaDescribedBy": "points at the validation message. Declared one at a time rather than spreading HTMLAttributes, for the same reason Text does — widening it would also admit `style`"
+      },
+      "source": "No md on disk — built to the ARIA combobox-with-listbox pattern. NOT a Menu: a menu is a list of commands, a select is a list of values with one currently true, so role=listbox with aria-selected rather than menuitem — §1's test, two things needing different HTML are two components. It does reuse MENU_SURFACE so the panel is the same paper, as PageHeader's switcher already does. NOT a native <select>: the options are painted by the OS and cannot match the field beside them, and the cost is writing every keyboard behaviour out. Closed, arrows change the value in place the way a native select does and Enter/Space/Alt+arrow open; open, arrows and Home/End move, Enter/Space commit, and Escape RESTORES the value it opened with — a cancel that leaves the change behind is not a cancel. Focus never leaves the trigger; the active option is named by aria-activedescendant. The panel matches the trigger's WIDTH, unlike a menu, and repositions on capture-phase scroll because the create page's body is a scroller and the panel is fixed."
+    },
+    {
+      "name": "Divider",
+      "category": "primitive",
+      "status": "stable",
+      "use": "A thematic break between two blocks of a page. An <hr>, so it carries role=\"separator\" for free.",
+      "props": {
+        "orientation": "horizontal (default) | vertical. Vertical is self-stretch, so it runs the height of the tallest item in the flex row it sits in — it has no width of its own to give",
+        "weight": "default (1px) | hairline (chrome/hairline, 0.5px). At 1px border/divider is already the lightest role there is (1.20:1) and the only way further down is thinner, not paler. A HINT, not a guarantee: half a device pixel at 1x is antialiased, at 2x it is one crisp pixel, and engines round it differently — never carry information on it",
+        "gap": "none (default) | tight (chrome/form-divider, 25, on the two sides the rule does not run along — the SAME token FormSection dividerGap=\"tight\" uses, so a page cannot have two divider rhythms)"
+      },
+      "source": "No md. It exists because rule 4 forbids a bare styled element in a screen, and a page needing a rule between two blocks was otherwise rendering an EMPTY FormSection to borrow the one it draws — a section with no rows is not a divider, it is a section that failed to render. THE RULE IS THE BOX, not a border: a UA <hr> draws an inset 3D groove so a border approach has to zero all four edges before setting one, and border widths take Tailwind's own numeric scale, so a 0.5px border cannot be expressed at all — a box can, because --spacing-* accepts a named key."
+    },
+    {
+      "name": "Segmented",
+      "category": "form",
+      "status": "stable",
+      "use": "2–4 mutually exclusive options in a shared track, exactly one selected — changes HOW content is shown, not WHICH. If none-selected is valid it is not this component (§7).",
+      "props": {
+        "options": "SegmentOption[] — { value, label, icon? }; label is required even when hidden",
+        "value": "string",
+        "onChange": "(next: string) => void",
+        "showLabels": "boolean — Figma’s `Show label`; false moves the label to sr-only, never drops it",
+        "disabled": "boolean — the WHOLE group; per-option disabling is deliberately absent",
+        "label": "string — REQUIRED, the radiogroup’s accessible name",
+        "size": "md (default, the measured control — 32 overall, a 28 segment) | sm (24 overall, a 20 segment, for a control riding another component's baseline). Only the segment's block-size moves: the 2px track inset, the 9px inline padding and the radii scale with it and stay concentric across that inset — 8/6 at md, 4/2 at sm, so the two sizes are one control and not two drawings of it"
+      },
+      "source": "zf-segmented.md — 2 Figma sets, 11 variants. §2.1: the selection signal was 1.12:1 Light and 1.05:1 Dark, fixed with a 1px border/control (4.02 / 3.75) — the eighth component to need that role. §8: ARIA radiogroup with roving tabindex, the one component where a native element is not enough."
+    },
+    {
+      "name": "Stepper",
+      "category": "form",
+      "status": "stable",
+      "use": "A numeric input with increment/decrement chevrons, for bounded values adjusted in small steps. Exports the bare control and StepperField (label + control + help). If a user is more likely to type than click, use a plain field (§7).",
+      "props": {
+        "value": "number",
+        "onValueChange": "(next: number) => void",
+        "min / max / step": "number",
+        "tone": [
+          "neutral",
+          "success",
+          "error"
+        ],
+        "disabled / readOnly": "boolean",
+        "btnsLeft": "boolean — Figma’s Position=left; reversed order, never a rotation",
+        "label": "string — REQUIRED; interpolated into each chevron’s aria-label",
+        "help": "StepperField only — help text, or the error text when tone is error",
+        "inline": "StepperField only — Figma’s Layout=left"
+      },
+      "source": "zf-input-stepper.md — 3 Figma sets, 42 variants. §2: the Tone axis never reached the stepper — all six field variants embed Validation=none, so error coloured only the help text and left the border grey. One tone prop now drives both. §4.4: four border/* uses failed 1.4.11 (1.31, 2.85, 1.20 ×2); the three static ones take border/control at 4.52 and hover takes text/secondary at 6.79 (§11 decision 2)."
+    },
+    {
+      "name": "Accordion",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A disclosure list — stacked sections whose headers show or hide their bodies. Built on <details>/<summary>, so open state, keyboard and announcement are native. Exports Accordion, AccordionItem, AccordionNote.",
+      "props": {
+        "Accordion.group": "string — shared <details name>; one section open at a time, no script",
+        "AccordionItem.title": "string",
+        "AccordionItem.children": "ReactNode — Figma’s Body INSTANCE_SWAP",
+        "AccordionItem.count / countLabel": "number / string — the unit is announced, not shown",
+        "AccordionItem.action": "{ label, icon?, onClick } — a real <button>, 24px target",
+        "AccordionItem.chevron": [
+          "trailing",
+          "leading"
+        ],
+        "AccordionItem.defaultOpen / disabled": "boolean"
+      },
+      "source": "zf-accordion.md — 1 set (16 variants) + 2 loose components, 220 paints all role-bound. §2: the count badge was 4.32:1 at 11px, recorded as a pass by its own doc frame — now primary/selected at 5.48. §2.1: the focus ring was 1px clear, overlapped its neighbours and was clipped on the end items — now inset at -5. §2.2: the header was 42 collapsed / 43 expanded — the divider moved to the body. §8: a real <button> action needs no stopPropagation, correcting the doc frame."
+    },
+    {
+      "name": "AccordionItem",
+      "category": "data-display",
+      "status": "stable",
+      "use": "One section of an Accordion. Public because Accordion composes children rather than taking an items array — a screen cannot use one without the other. Owns its own open state unless `group` makes the set exclusive.",
+      "props": {
+        "title": "string — the header label",
+        "count / countLabel": "an optional count beside the title, with its accessible name",
+        "action": "an optional trailing control in the header",
+        "chevron": "'leading' | 'trailing'",
+        "defaultOpen": "boolean",
+        "disabled": "boolean",
+        "group": "string — pass the same name to sibling items to make the set exclusive",
+        "trailing": "a cluster of controls on the header's trailing edge, where `action` is one control with a label. Same name and job as Tabs' and FormSection's. Rendered inside the <summary>, so anything non-interactive dropped in WILL toggle the section — a real <button> becomes the activation target and does not"
+      },
+      "source": "zf-accordion.md — the section, split out from Accordion because the family is composed, not configured."
+    },
+    {
+      "name": "SidePanel",
+      "category": "overlay",
+      "status": "stable",
+      "use": "A right-hand drawer — supporting detail or a focused task beside the main content. Built on <dialog>, so the scrim, focus trap, Esc, inert page and focus return are native. If the user must answer before continuing it is a modal, not this (§7).",
+      "props": {
+        "open / onClose": "boolean / () => void",
+        "title": "string — names the dialog via aria-labelledby, and the close button",
+        "children": "ReactNode — Figma’s Body INSTANCE_SWAP; the scroll container",
+        "footer": "ReactNode — omit for Figma’s Footer=none",
+        "showClose": "boolean (default true)",
+        "tintedHeader": "boolean — a 1.12:1 change; §11 decision 3",
+        "modal": "boolean (default true) — false uses show(): no trap, no scrim",
+        "width": "'default' 460 | 'sm' 450 (Books' MCP flyout)",
+        "hero": "{ tone, icon, subtitle, content } — Books' server details: a hue-washed band that scrolls with the body, in place of the header row",
+        "footerAlign": "'start' | 'end'"
+      },
+      "source": "zf-side-panel.md — 1 set (2 variants) + 1 loose component, 32 paints all role-bound. §2: the component is a modal panel with NO scrim — overlay/scrim was created for it and no overlay node exists anywhere in the file. §2.1: in Dark the panel is 1.21:1 against the composited scrim and the shadow makes it 1.20 — fixed with a border/control leading edge (5.67 / 6.85), the one border added rather than matched to Figma."
+    },
+    {
+      "name": "Nav",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The left-hand navigation rail — a persistent, non-dismissible landmark holding a tree, in two widths. One per page. A parent discloses (<button>), a leaf navigates (<a>); collapsing changes the width, not the sequence.",
+      "props": {
+        "items": "NavNode[] — { id, label, href?, icon?, badge?, action?, children? }",
+        "sections": "{ header, items }[] — a titled group",
+        "currentId": "string — the ONE aria-current=\"page\"; ancestors are derived",
+        "collapsed / onCollapsedChange": "boolean / (next) => void",
+        "product": "{ name, mark? } — the brand band, which deliberately does not flip",
+        "label": "string (default \"Main\") — the landmark name"
+      },
+      "source": "zf-lhs-menu.md — 9 Figma components, 54 variants, 413 paints all role-bound. §3.2 the slot grid puts every label at x=48 with no arithmetic. §5.1 the focus treatment is the reference implementation for the system. Fixed: the toggle was not pinned (§3.4), the toggle had no focus state at all (§5.4, 2.4.7), the action plus was 20x20 (§3.2, 2.5.8). Flagged not changed: the rail edge at 1.08:1 (§2), the chevron at 2.57:1 on a pressed row (§4.4), the badge at 3.90:1 in Dark (§4.3), and brand/solid at 2.77:1 on the Dark rail in Blue only (§4.4)."
+    },
+    {
+      "name": "TopBar",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The application top bar — a 48px chrome strip (Books’ light band in the Light pane) with the product lockup, a scoped search field and a right-hand account cluster. One banner per document. If it is about the current page it does not belong here (§7).",
+      "props": {
+        "product": "{ name, mark, wordmark?, href? }",
+        "search": "{ scope, value, onValueChange, onSubmit, onScopeOpen, scopeOpen? } — one object, not five props",
+        "org": "{ name, onOpen, open? } — optional",
+        "actions": "TopBarAction[] — { id, label, icon, filled?, onSelect }",
+        "account": "{ name, initials?, onOpen, open? } — no initials draws Books' empty ringed disc",
+        "apps": "{ onOpen, open? }"
+      },
+      "source": "zf-top-bar.md — 8 Figma components, 21 variants, 80 paints all role-bound. §2: the apps glyph was on icon/default, a Light-mode role on dark chrome — 2.34 / 1.89 / 1.22, worsening as you press it; now chrome/text. §2.1: the bar had no bottom edge, 1.02:1 against the Dark page. §4.4: the + button’s edge fails at every rung (2.90 / 2.69 / 1.69), now ringed. §5: three of eight components had no focus state; all now have one. 7 Dec 2026: matched to the cannon-2.0 Figma capture of Books (node 1:4968): #F7F7FE band with a 1px #F0F0F0 edge (chrome/edge), black glyphs (chrome/icon), a 300x36 radius-8 field, #408DFB create tile (chrome/create), #F7525A count with white digits, a white ringed avatar disc."
+    },
+    {
+      "name": "PageHeader",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The 64px band at the top of the content column — the page's <h1>, its context and its actions. Three page types as a discriminated union: list (the title is a view-switcher menu button), create, detail (back + parent link). NOT a second banner: place it inside <main>; the top bar owns that landmark.",
+      "props": {
+        "type": "'list' | 'create' | 'detail' — a discriminated union, not three options on one shape. A detail without `parent` does not compile",
+        "title": "string — the page's only <h1>. On `list` it lives inside the switcher button",
+        "views / onViewChange / viewMenuOpen / onViewMenuToggle": "list only — the switcher renders a real listbox, because aria-expanded over nothing is 4.1.2",
+        "parent / onBack": "detail only — { label, href }, rendered as a LINK above the h1, never an <h2>",
+        "actions": "HeaderAction[] — { id, label, icon, disabled?, onSelect }. No Count cap",
+        "cta": "{ label, icon?, disabled?, onSelect } — optional, at most one"
+      },
+      "source": "zf-page-header.md — 5 Figma components, 25 variants, 143 paints all role-bound, zero effects; the best-built family in the source. 41 of the 44 figures we re-derived reproduce to 0.01; the 3 that do not are our per-mode `border/control` reading BETTER in Dark (5.67, not the md's 3.58). §2: the list title's chip is 1.00:1 — a menu button not drawn at all. §9's 1px border/control is NOT taken: the reference draws bare text and a caret, the caret identifies the control at 4.32 (1.4.11's own escape), and the border pushed the title to 21 where §3.2's 14+6 arithmetic wants 20. Open decision 1 owns it. §4.4: the HOVER border is 2.65 / 2.23, the one state whose whole expression is the border and the one nobody measured; now border/control, which overshoots because the neutral ramp has nothing between 2.85 and 4.52. §3.4: the disabled CTA is 77 where every other state is 75, so the cluster shifts as it disables; a transparent 1px border at rest neutralises it. §3.5: nothing bounded a long title. §4.3: brand/solid has no edge against the band in Dark Blue — 2.95, where Dark Red clears at 3.46."
+    },
+    {
+      "name": "DetailsToolbar",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The action row under PageHeader on a record. 40 tall, one tab stop, a rule between EVERY adjacent item, and the overflow packed at the end. Folds container-relative: labels hide before icons, then items fold into the overflow from the right.",
+      "props": {
+        "groups": "DetailsToolbarGroup[] — { id, label, items }. `label` is role=\"group\"'s name and IS the grouping; the separator is 1.31:1 and only its picture",
+        "label": "role=\"toolbar\"'s accessible name. Defaults to \"Record actions\"",
+        "overflow": "{ label?, expanded?, ref?, onSelect(foldedIds) } — the ⋯, sprung to the far end with ms-auto. Receives the ids that folded, so its menu can offer exactly those",
+        "items[].menu": "the action opens a menu — draws the caret and sets aria-haspopup",
+        "items[].disabled": "aria-disabled, NOT the disabled attribute: the item stays focusable and discoverable",
+        "hidden": "take the bar off the page WITHOUT unmounting it. The action bar replaces the record's chrome, not just its title, so the toolbar steps aside with the header — otherwise 'Record Payment' is on screen twice meaning two different things. Hidden rather than unmounted because the bar holds the roving-tabindex position and its measured natural widths"
+      },
+      "source": "zf-details-toolbar.md §2.29 — 16 raw nodes: a rectangle, two rotated LINEs, two actions drawn as bare icon-plus-text and an imported 18x18 overflow frame. All 16 hexes in §4.1 reproduce; every Light contrast figure with them, and our Dark pairs beat the md's single figures (icon 7.60 vs 6.79, focus ring 7.69 vs 4.32). §6.1: 'Edit' was a 44.95 x 17 text box with no padding, 29% short of 2.5.8's 24 and with nowhere to paint hover or focus — now 28 x 58. §4.3: a 1px OUTSIDE top stroke plus DROP_SHADOW 0 2 4 #D7DAEB @72% were two mechanisms for the two edges of one band; one 1px BOTTOM rule replaces both and survives forced-colors. §4.2's tint rejection reproduces at exactly 1.04:1 in Light and INVERTS in Dark, where sunken vs hover is 1.12 against the 1.07 we ship — we keep the untinted band anyway, because a bar tinted in one pane only is two components. The slot is 14 (`sm`), not §2's 16 — one value for the glyph, the caret and the ⋯, so nothing in the row is drawn at a different scale from its neighbour. It also lands the caret by arithmetic: caret-down's ink fills only 51% of its 16 viewBox, so a 14 slot draws a 7.1px arrow, matching the Bulk Actions caret's 7.5 from the ramp instead of a token. Every glyph is tone=\"inherit\" rather than §4.1's icon/default, so an icon is exactly its label's colour and therefore exactly every other icon's — 6.79 becomes 15.15, and a filled glyph stops reading heavier than a 1.25-stroked one for a second reason. The rule sits between every pair rather than at §3's three group boundaries, and owns ALL the space around it (mx-4, containers at gap-0) so the 8 either side cannot stack with a container gap into 12. §3's 1100/900/700 are viewport widths and this bar lives in a SplitView detail column behind 573px of chrome, so folding is ResizeObserver-driven on its own content box."
+    },
+    {
+      "name": "AppShell",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The three regions every screen sits in — rail, bar, body. Supplies the <main> landmark (so a PageHeader inside it is not a second banner), the single scroll container, and a WCAG 2.4.1 skip link. Slots only: it composes nothing itself.",
+      "props": {
+        "nav": "ReactNode — the left rail, a <Nav>. Sibling of the bar, not its parent",
+        "topBar": "ReactNode — a <TopBar>, sticky inside the content column",
+        "children": "ReactNode — the page, rendered inside <main>",
+        "skipLabel": "string — the skip link's text. Defaults to 'Skip to content'",
+        "rail": "a UtilityRail on the trailing edge, beside the page and under the top bar (Books' right-hand sidebar)",
+        "statusBar": "a StatusBar across the full width at the bottom, under the left rail too (Books' chat strip)",
+        "surface": "'canvas' | 'default' — what the page sits on: the tinted surface/canvas (default) or white surface/default, as Books paints it"
+      },
+      "source": "Composed from zf-top-bar.md §3.1 and §11 decision 4 (the bar's 20+200 brand column IS the rail's 220 — placing the bar beside the rail enforces that instead of two numbers agreeing by intent), zf-page-header.md §9.1 (three bare page headers measured as three banner landmarks; scoped to <main>, zero), and WCAG 2.4.1 (a ~20-row rail on every page)."
+    },
+    {
+      "name": "UtilityRail",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The narrow tool column down the app's trailing edge — help, Zia, agents, announcements, webinars, chat, notebook, widgets. A vertical toolbar of UtilityRailTile buttons; tools open panels, so it is not navigation. A round chevron at its foot hides and restores it.",
+      "props": {
+        "entries": "UtilityRailTool[] — { id, label, icon | image, badge?, emphasis?: 'help' } — with { separator: true } between groups (a dotted rule)",
+        "selectedId / onSelect": "the open tool",
+        "label": "names the toolbar",
+        "collapsed / onCollapsedChange": "Books' collapse button; collapsed, only the button is left, floating over the page edge. The button renders only with onCollapsedChange",
+        "collapseLabel / expandLabel": "the collapse button's names"
+      },
+      "source": "Books' right-hand sidebar, drawn to the cannon-2.0 Figma capture of the live app (rMzdcIJLrs5lBfHazihrWw node 6:2), order and labels from zohobooks_web rhs-navbar.ts and i18n. 43 wide (chrome/utility-rail) on chrome/surface with a 1px chrome/rail-edge leading edge; 26px tiles on an 8px pitch; dotted group rules 22 wide with 10 above and below; a 32px round chrome/rail-toggle 40 from the foot."
+    },
+    {
+      "name": "UtilityRailTile",
+      "category": "navigation",
+      "status": "stable",
+      "use": "One tool in a UtilityRail: a 26px button with an 18px roster glyph or a piece of colour art (Books' rail glyphs are illustrations). Use inside UtilityRail; on its own only for a one-off tool column.",
+      "props": {
+        "label": "string — the accessible name; the tile is icon-only",
+        "icon | image": "a roster IconName, or a URL to colour art drawn at its intrinsic size in the 18 slot",
+        "badge": "number — an unread count on the corner, appended to the name",
+        "emphasis": "'help' — a roster glyph white on Books' orange square (not needed with image)",
+        "selected / onSelect": "the tool whose panel is open",
+        "tabIndex": "the roving tab stop; UtilityRail manages it"
+      },
+      "source": "Figma 6:4 and its siblings: border 1 transparent + 3 padding + 18 glyph = 26, radius 6. Hover lifts onto surface/default behind chrome/rail-edge; open adds chrome/accent."
+    },
+    {
+      "name": "StatusBar",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The thin strip across the bottom of the app — quick switches on the left, a status line and one action on the right. A <footer> landmark, full width under the left rail. Exports StatusBar and StatusBarItem.",
+      "props": {
+        "children": "StatusBarItems — glyph over a 10px label, optional unread count",
+        "end": "the trailing cluster: text and an action"
+      },
+      "source": "Books' application frame (zohobooks_web). Books reserves 30px ($wms-chatbar-height) for Zoho's chat strip — My Pins, Chats, Contacts; the support hours and 'Chat with our experts'. chrome/statusbar."
+    },
+    {
+      "name": "StatusBarItem",
+      "category": "navigation",
+      "status": "stable",
+      "use": "One quick switch in a StatusBar: a glyph over a label, an optional count. Public because StatusBar is composed, like AccordionItem.",
+      "props": {
+        "icon / label": "the glyph and the button's name",
+        "badge": "unread count, part of the name",
+        "onClick": "() => void"
+      },
+      "source": "Books' application frame (zohobooks_web). My Pins / Chats / Contacts in Books' chat strip."
+    },
+    {
+      "name": "SplitButton",
+      "category": "action",
+      "status": "stable",
+      "use": "One default action and a menu of its variants. TWO buttons, not one with a caret — the halves do different things, so two controls, two tab stops, two names.",
+      "props": {
+        "children": "the default action's label. Also names the trailing half",
+        "onSelect": "the leading half",
+        "entries": "MenuEntry[] the caret opens",
+        "icon": "§21.3's leading-icon slot",
+        "emphasis": "secondary (default) | primary. Secondary by default because a split PRIMARY puts two competing commitments in one control",
+        "size": "lg (default) | md | sm"
+      },
+      "source": "Queued in CLAUDE.md since the button family was built; zf-product-table.md §13's Add New Row is what needed it. The trailing half is named 'More <label> actions', built from the label: the leading half already speaks the label, and two adjacent controls with the same accessible name is a 4.1.2 defect — the same one the action bar's caret had. The seam is `join` plus -ms-px so the pair shares ONE hairline, with hover:z-1 so the live half draws its border over its neighbour rather than under it."
+    },
+    {
+      "name": "ProductTable",
+      "category": "data-display",
+      "status": "stable",
+      "use": "The editable line-item grid — every data cell is an input or a select, and rows are created, cloned, reordered and deleted while the form is filled in. NOT Table, which is read-only.",
+      "props": {
+        "title": "the section heading — 'Add Products'",
+        "columns": "ProductColumn[]. Exactly one has flex:true and it still needs a real min. A `kind: 'input'` column takes `format` — numeric for Qty and Discount, decimal for Rate — filtered through the SAME helper InputField uses, because a grid whose Qty accepts '3 boxes' produces a total of NaN and the first place anyone sees it is the totals card",
+        "rows / onRowsChange": "controlled. kind 'item' | 'group'",
+        "totals / onTotalInput": "TotalRow[] — static | editable | emphasis. Not three hard-coded rows",
+        "onAddRow / onAddGroup / onRowMenu / onConfigureColumns": "the affordances",
+        "titleTrailing": "a control on the heading's own line, at the far end — a tax-inclusive toggle, a units switch. It belongs to the TABLE: anything that changes what every cell MEANS goes here, and anything that changes one row goes in that row's ⋯. In the footer beside Add New Row it would read as another way to add something"
+      },
+      "source": "zf-product-table.md. THE HOST BODY NEEDS padding-inline: 20px 30px, not 20/20 — the card is the 12 columns and the lanes hang OUTSIDE it, reclaimed with negative margins, and a symmetric body clips the delete control by 10. §18.2: one box cannot both scroll and let children escape — hidden clips them, visible is not a scrollport, and clip auto COMPUTES to hidden auto (the coercion is on computed values, not syntax) — so the card paints the frame, an inner scrollport scrolls, and the lane controls are SIBLINGS positioned at calc(spacer + i*34). The spacer is 35 not 34, derived as row+1px, because the lane's top aligns with the card's border box while the head starts inside its 1px top border. §5.3: box-sizing AND padding-block:0 on every cell, or Chromium's UA td{padding:1px} plus content-box sizing renders rows at 37 and the card at 290. §4.2: under table-layout:fixed a <col> with no width gets the leftover INCLUDING NONE, so the flexible column renders at 0 — w-max + min-w-full + a real min. VERIFIED AGAINST OUR TOKENS: surface/raised aliases base/white in Light (same as surface/default) and neutral/1900 in Dark (same as surface/hover), so it can neither raise nor be told from a hover — the lift is a 1px primary/default inset shadow. Open item 47. text/placeholder is 2.85 exactly; surface/hover is 1.07 in Dark, so the lane controls appearing are what signals the hover. ONE PLACE THE MD CONTRADICTS ITSELF: §8.1 reveals the lane controls with a DESCENDANT selector on the row, and §17.1 then moves them out of the rows entirely — once they are siblings no selector on the row can reach them, so the hover is React state, which also keeps the tint and the controls from disagreeing."
+    },
+    {
+      "name": "ProductTotals",
+      "category": "data-display",
+      "status": "stable",
+      "use": "The totals card under a ProductTable — right-aligned, four grid columns wide. Exported separately because a document's totals are sometimes shown without the grid that produced them.",
+      "props": {
+        "rows": "TotalRow[] — { id, label, kind: static | editable | emphasis, amount, input? }. NOT three hard-coded rows: Tax, Adjustment and a final emphasised Total are just more entries",
+        "onInputChange": "(id, next) for the editable rows' 120px inputs"
+      },
+      "source": "zf-product-table.md §14. box-sizing: border-box is REQUIRED, not a nicety: with content-box the 16 padding and 1px border push a 33.333% card out to 476.33 — 34 wider than four columns — and because the card is right-aligned the whole overshoot lands on its LEFT edge, exactly where 'four columns wide' is supposed to be legible. Amounts are RIGHT-aligned here, unlike the grid (§4.1), because these are read and compared rather than typed. The editable row's input is 28 — chrome/button-sm, the FIFTH token in this system holding 28, which is the control-height problem §7 decision 2 names rather than a new one."
+    },
+    {
+      "name": "Table",
+      "category": "data-display",
+      "status": "stable",
+      "use": "The module list view — §2.24 Type 1. 36px header band, 44px rows, a 12px cell inset, rows separated by a rule and no cell boundaries. Columns are data: pass `columns` and `rows`, not markup. The grid variant (Type 2, a parent record and its breakdown) is not built.",
+      "props": {
+        "caption": "string — REQUIRED and visually hidden. 1.3.1: without it the table announces as '7 columns, 10 rows' and nothing else",
+        "columns": "TableColumn<Row>[] — { id, header, align?, sortable?, cell }. `align: 'end'` moves the header AND the data to the column's right edge",
+        "rows": "Row[]",
+        "rowKey": "(row) => string — stable identity, never the array index",
+        "sort / onSortChange": "controlled. Omit onSortChange and no column renders a sort control. aria-sort lands on the <th>",
+        "empty": "ReactNode — rendered in place of the body when rows is empty"
+      },
+      "source": "zf-design-cannon.md §2.24 — 164 nodes, 148 paints, 5 bound. §2.24.3: Type 1 had NO cell inset (text began 1.25px after the column boundary). §2.24.2: numbers right-aligned to the width of the HEADER'S TEXT, so renaming a column moved the data. §2.24.5: four body-text values 17.59 ΔE apart, and a header band at 1.02:1 — present in the file, absent on screen. All eight contrast figures recomputed against our primitives and all eight reproduce."
+    },
+    {
+      "name": "Avatar",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A tinted circle carrying an initial, or a photo, at 24 / 40 / 60 / 100. The tint is DERIVED from the name, never chosen: the same person must be the same colour on every screen, and 1.4.1 only holds while the colour means identity rather than status.",
+      "props": {
+        "name": "string — REQUIRED. The accessible name, and what the tint is hashed from. 'A' is not a name (§2.22.9)",
+        "initials": "string — defaults to the first letter. Two fit without clipping",
+        "size": "'sm' | 'md' | 'lg' | 'xl' — 24 · 40 · 60 · 100",
+        "src": "string — a photo. Replaces the initial and drops the tint; §2.22.1's `image` fill, as the presence of a source rather than a seventh enum value",
+        "tint": "override the hash. For a legend or a picker only — per-instance in a product is what §2.22.8 warns about",
+        "admin": "boolean — the badge, at ALL FOUR sizes",
+        "ring": "boolean — the cut-out for stacked avatars. Defaults FALSE where Figma defaults true: a lone avatar has nothing to separate from"
+      },
+      "source": "zf-design-cannon.md §2.22. §2.22.1: Size(4) × Color(7) × is_image(2) = 56 combinations and 28 existed — `Color=None` and `is_image=yes` are the same statement twice, so the two axes are one. §2.22.2: cornerRadius written as 999 three times and 50 once, neither half the width; type identical at 40 and 60, so a 60px avatar carried a 40px avatar's initial. §2.22.3: `is_super_admin` declared on the set and drawn only at Medium — a boolean that silently no-ops on three sizes in four. §2.22.4: the one bound paint in the set pointed at a legacy Orange/1100, white at 3.99:1."
+    },
+    {
+      "name": "Menu",
+      "category": "overlay",
+      "status": "stable",
+      "use": "A floating list of commands, anchored to whatever opened it, with sub-menus. NOTHING in zf-design-cannon.md measures a dropdown menu — §2.15 Popover is a coach mark with a Nose pointer — so every value is borrowed from a measured neighbour and cited in the source, never invented.",
+      "props": {
+        "anchor": "HTMLElement | null — the element it hangs off. Focus returns here on Escape",
+        "open / onClose": "controlled",
+        "items": "MenuNode[] — { id, label, icon?, children?, onSelect?, disabled?, separatorBefore? }. `children` and `onSelect` are mutually exclusive: a branch is not a command",
+        "label": "string — REQUIRED. A role=menu with no name announces as 'menu'",
+        "align": "start | end (default). Which edge of the panel lines up with the anchor's. `end` is right for every ⋯ in the system; `start` is right for a trigger on the LEFT, where `end` would throw a 240px panel backwards across its own button. The viewport clamp applies either way",
+        "emphasis": "default | strong. `strong` accents the glyphs at rest (primary/default, 4.32 — 1.4.11 asks a graphic for 3:1) and fills the row under the pointer, label and glyph moving with it. The fill is the {family}/HOVER role, never /default: white on primary/default is 4.32 and fails 1.4.3's 4.5 for the 13px label on it, where primary/hover is 5.48 L / 8.62 D. A DANGER row fills danger/hover with danger/on-danger — 7.04 L / 8.26 D — so the one row that destroys something never answers the pointer in the same colour as the rest. Also widens the icon-to-label gap 8 -> 12"
+      },
+      "source": "The panel HUGS its rows between a 180 floor and a 320 ceiling, not §3.1's fixed 240 — which left 60px of gutter on the widest menu we ship. Panel radius radius/lg (8), rows radius/md (6); §3.1 says 12, and its own note records that as zf-popover's value rather than the source's 6. MENU_ROW declares NO gap, NO background and NO colour — a base that declares what a branch also declares hands the decision to the stylesheet's emission order, and it silently won both: .bg-transparent lands 1143 bytes after .bg-primary-hover and .text-text-default 988 after .text-danger-text, so the strong menu's active row had no fill (white glyph on white) and every danger label rendered in the default colour. Borrowed and cited, not measured: surface · border/control · radius/md · 13/20 rows at 4/12 from PageHeader's view listbox; shadow/popover, `fixed` + a measured anchor rect, and the roving-focus keyboard model from NavFlyout. THE THIRD FLOATING LIST in the repo — the rail's flyout and the page header's switcher are both private to their components; those two should fold into this once a real contract lands."
+    },
+    {
+      "name": "Modal",
+      "category": "overlay",
+      "status": "stable",
+      "use": "The dialog you DO something in — a form, a table, a wizard step. Three regions (header 56, body, footer 72), four widths, flush to the top edge with square top corners, actions on the body's own left margin, and the body is the only scroller. A native <dialog> opened with showModal().",
+      "props": {
+        "open / onRequestClose": "controlled. RETURN FALSE TO VETO — §5: 'onClose says it happened, onRequestClose says it was asked for', and a dialog that cannot refuse cannot protect a half-filled form",
+        "title": "string — REQUIRED, the visible <h2> and the accessible name via aria-labelledby",
+        "width": "'xs' 480 | 'sm' 500 | 'md' 600 | 'lg' 700 | 'xl' 900",
+        "children": "the body, the only thing that scrolls",
+        "primaryAction / secondaryAction": "{ label, onSelect, disabled?, intent? } — `intent: 'danger'` reads on the PRIMARY only, for a confirm that destroys or revokes",
+        "showClose": "hiding it obliges a labelled dismiss in the footer — 2.1.2",
+        "inset": "away from the top edge, which rounds all four corners",
+        "variant": "'default' | 'showcase' | 'classic' | 'confirm' | 'notice' — showcase: Books' MCP dialogs on Home; classic: Books' Bootstrap modal (tinted header, regular title, red ✕, no rules, actions left); confirm: classic with no header, `icon` beside the message (Books' confirm-dialog); notice: Books' centred little popup (thank-you-popup.hbs) — `icon` art on top, 16/500 title, the message 70% wide, actions centred, a red ✕ top-right",
+        "art / description / titleAccent / heroTitle / note / bodyPad": "showcase only. heroTitle puts the title (title-lg) and description in the hero; otherwise they open the body, centred. titleAccent is a word after the title in showcase/accent. bodyPad='none' when the body lays itself out (VerticalTabs)",
+        "action.icon / action.iconRight": "IconName — a glyph on an action, \"Learn More ↗\"",
+        "icon": "ReactNode — confirm only: the art beside the message (Books' 32 caution)"
+      },
+      "source": "zf-modal.md §2.27 — 17 raw nodes, no auto-layout, NOT ONE bound paint, all three text nodes unstyled. §7.1: the close target is 8x8, 64px² against 576, missing 89% of its area on the only exit a pointer user has. §1.1: the body runs 74px UNDER its own footer and rendered correctly only because the footer painted over it. Three nested drop shadows; #EBEAF2 drawing all three borders at 1.19:1. §4.4, unfixable here: the dialog is 3.23:1 against the scrimmed page in Light and 1.21:1 in Dark, and nothing available reaches 3:1 — border/strong is 2.88 on our tokens, better than the md's 2.36 and still short. All five rebuild figures and both composited scrim hexes reproduce exactly. Distinct from §2.14's zf-popup-modal, which tells rather than does and is not built."
+    },
+    {
+      "name": "VerticalTabs",
+      "category": "navigation",
+      "status": "stable",
+      "use": "A headed list of choices down the left, the chosen one's content on the right — Books' \"See What You Can Do\" ideas list. Vertical APG tabs: one tab stop, Up/Down/Home/End move and select; the panel replays a short rise on every switch.",
+      "props": {
+        "label": "string — the list's visible heading; names the tablist",
+        "items": "{ id, label, icon? (IconName | a supplied currentColor mark) }[]",
+        "value / onChange": "the open item",
+        "children": "the open item's panel"
+      },
+      "source": "zohobooks_web components/home/mcp-ideas-modal.hbs and home.scss .mcp-ideas-list / .mcp-idea-tab / .mcp-idea-detail (zoho_mcp branch): a 293 list, 36 rows with a 14 glyph, the open row showcase/item-selected with a 3x18 accent bar, a 474 body (chrome/showcase-*)."
+    },
+    {
+      "name": "EmbedFrame",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A self-contained animation or page framed at a fixed aspect — media the canon does not draw, like Books' animated Claude demos (public/demos/claude/), which picture Claude's own interface. The frame owns the size; the page fills it.",
+      "props": {
+        "src": "string — the embedded page",
+        "title": "string — required; the frame's accessible name, describing what plays",
+        "aspect": "'demo' — 572 x 318"
+      },
+      "source": "zohobooks_web components/home/mcp-idea-demo + utils/mcp-claude-demo.js / styles/mcp-claude-demo.scss, copied verbatim into public/demos/claude/ and compiled. Plays while shown, still under reduced motion, pauses when the tab is hidden."
+    },
+    {
+      "name": "LinkedMarks",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Two products joined: each mark on a raised white tile, a dashed connector with a dot between them. The hero of a dialog that introduces an integration.",
+      "props": {
+        "start / end": "{ src, label } — a product's mark (its own colours) and name; the pair is one image named \"<start> connected to <end>\""
+      },
+      "source": "zohobooks_web home.scss .mcp-ideas-logos (zoho_mcp branch): 48 tiles (showcase/tile-border, shadow-showcase-tile) with a 26 mark, a 56 connector dashed 4.15/5.2 in showcase/connector, an 8 dot in primary/selected with shadow-showcase-dot."
+    },
+    {
+      "name": "MarkCluster",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Three round marks overlapping in a row: the middle pops in, the outer two slide out of it. The hero of Books' MCP dialogs (Claude, Zia, Cursor).",
+      "props": {
+        "marks": "[lead, middle, trail] — { src } round art, shadow included",
+        "label": "string — names the group"
+      },
+      "source": "zohobooks_web components/settings/ai/mcp-agent-logos.hbs and settings.scss .mcp-agent-logos (zoho_mcp branch): 77 circles overlapping by 31, animate-mark-pop then animate-mark-spread-start/end; still under reduced motion."
+    },
+    {
+      "name": "GlowCard",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A white card whose border lights up once with Zia's colours (blue, green, yellow, red sweep, then the plain edge). For a card announcing an AI connection.",
+      "props": {
+        "children": "ReactNode",
+        "sweepKey": "string | number — change it to replay the sweep (Books replays it when MCP is switched on or off)"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-access-glow / .mcp-claude-card::before: 2.4s ease-in-out, decoration/zia-* through the glow-ring utility; off under reduced motion."
+    },
+    {
+      "name": "LiveBadge",
+      "category": "feedback",
+      "status": "stable",
+      "use": "A green pill with a pulsing dot: a connection is on and running (\"Active\"). Not a StatusBadge, which names a record's place in a workflow.",
+      "props": {
+        "children": "ReactNode — the label"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-access-status: 12/18 medium on live/surface, a 6px live/dot pulsing to 2.8x every 2s."
+    },
+    {
+      "name": "PermissionTags",
+      "category": "data-display",
+      "status": "stable",
+      "use": "What something may do, one chip per permission: ticked on white when allowed, crossed and dashed when not; each says Allowed / Not allowed to assistive tech.",
+      "props": {
+        "items": "{ id, label, granted }[]",
+        "label": "names the list",
+        "allowedLabel / deniedLabel": "the hidden state words"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-access-tag."
+    },
+    {
+      "name": "IconTile",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A product or server mark on a small rounded tile — plain, or tinted by hue. Decorative; name the thing beside it.",
+      "props": {
+        "src | icon": "an image URL or a roster glyph",
+        "tone": "'plain' | 'blue' | 'orange' | 'green' | 'purple' (tile/*)",
+        "fill": "'tint' | 'white' — white keeps only the edge tinted",
+        "size": "'md' 40 | 'lg' 48",
+        "mark": "'sm' 16 | 'md' 18 | 'lg' 22"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-icon-tile*, .mcp-access-claude-logo, .mcp-details-icon*."
+    },
+    {
+      "name": "Disclosure",
+      "category": "navigation",
+      "status": "stable",
+      "use": "A link-styled toggle that opens a section in place, with a few facts on the trailing edge — Books' \"How to Setup\". Not an Accordion: no row or header bar.",
+      "props": {
+        "label": "string",
+        "meta": "{ label, icon? }[] — '2 min · 50+ tools'",
+        "size": "'sm' 13 | 'md' 14",
+        "divided": "a rule above it",
+        "defaultOpen": "boolean",
+        "children": "the section"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-access-setup / .mcp-claude-setup: blue medium label, 8px chevron turning over in 300ms, the section growing 0fr→1fr."
+    },
+    {
+      "name": "CopyField",
+      "category": "form",
+      "status": "stable",
+      "use": "A read-only value — a server URL — with its Copy button joined to the trailing edge; the button turns green and says Copied for two seconds, and a status line announces it.",
+      "props": {
+        "value / label": "label is visible, or the accessible name in compact",
+        "compact": "the button is a 36 icon-only square, for a field inside a step",
+        "hint": "ReactNode under the field",
+        "copyLabel / copiedLabel / onCopy": "labels, and a callback after a copy"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-url-field / .mcp-copy-btn: mono 12 tracked 1px, a 36 field, shadow-copy-focus on focus."
+    },
+    {
+      "name": "CapabilityTags",
+      "category": "data-display",
+      "status": "stable",
+      "use": "What a thing can do as small ticked chips, the first few shown and \"+N more\" / \"Show less\" for the rest.",
+      "props": {
+        "items": "string[]",
+        "visible": "number — default 4",
+        "moreLabel / lessLabel": "the toggle's labels",
+        "label": "names the list"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-capability-tag / .mcp-capability-more: 26 chips, 12/18, an 8px green tick."
+    },
+    {
+      "name": "LogoTabs",
+      "category": "navigation",
+      "status": "stable",
+      "use": "Tabs that are products — each a logo and a name — with a 2px bar sliding under the open one. APG tabs: Left/Right wrap, Home/End.",
+      "props": {
+        "label": "names the tablist",
+        "items": "{ id, label, logo }[]",
+        "value / onChange": "the open tab",
+        "children": "the open tab's panel"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-client-tabs / .mcp-client-tab / .mcp-client-tab-indicator: 13px, 20 apart, open tab semibold, the bar moving in 300ms after its first placement."
+    },
+    {
+      "name": "GuideBand",
+      "category": "pattern",
+      "status": "stable",
+      "use": "Two columns of help on a tinted band with a rule between — steps beside videos. Runs edge to edge; place it outside the page padding.",
+      "props": {
+        "start / end": "{ title, children }",
+        "grow": "fill the remaining height"
+      },
+      "source": "zohobooks_web settings.scss (zoho_mcp branch), .mcp-v2-guide: surface/band, columns 494 | 1 | rest 40 apart, padded 48 72 48 80."
+    },
+    {
+      "name": "MenuTrigger",
+      "category": "action",
+      "status": "stable",
+      "use": "A small bordered icon button that opens a Menu: a glyph and a caret that turns over while open. Icon-only, so label is its accessible name; pass its ref as the Menu's anchor.",
+      "props": {
+        "label": "string — accessible name and tooltip",
+        "icon": "IconName | ReactNode (a currentColor mark — Books' gear-outline)",
+        "open": "boolean — tints it and turns the caret",
+        "onClick": "() => void",
+        "ref": "Ref<HTMLButtonElement> — the Menu's anchor"
+      },
+      "source": "zohobooks_web settings.scss .mcp-access-settings (zoho_mcp branch): 32 tall, 10 inline, 6 gap, blue glyph on white; hover/open tile/blue-surface under tile/blue-border."
+    },
+    {
+      "name": "ColumnConfig",
+      "category": "overlay",
+      "status": "stable",
+      "use": "Which columns a table shows and in what order. A Modal holding a draft list: checkbox = visible, drag handle or arrow keys = order, Save commits and Close discards.",
+      "props": {
+        "open / onClose": "controlled. onClose discards the draft",
+        "items": "ColumnConfigItem[] — { id, label, visible, locked? }. `locked` cannot be hidden or moved",
+        "onSave": "(next) => void. The dialog does not close itself",
+        "title": "defaults to 'Rearrange the Columns'"
+      },
+      "source": "NOT MEASURED. §2.24.2 specifies the trigger — 'a 60px cell holding icon / table-config' — and nothing measures the dialog behind it or any reorder list in the system. The shell is Modal (§2.14, measured); the rows borrow Checkbox and the menu's 32px rhythm; the drag behaviour is invented. Drag is the pointer's shortcut and never the mechanism: the handle is a real button in the tab order and the arrow keys move rows, because a drag-only reorder is a 2.1.1 failure."
+    },
+    {
+      "name": "ActionBar",
+      "category": "navigation",
+      "status": "stable",
+      "use": "What replaces the page header while rows are selected. 48px, role=toolbar, one tab stop. Slots: a labelled primary, a JOINED icon trio, named actions that collapse into a ⋯ menu, a live count, and a dismiss pair. The caller owns the swap — see §12: one fixed-height cell, the header hidden not unmounted, focus never crossing.",
+      "props": {
+        "count / total": "numbers. `Scope=all` is DERIVED from count >= total, not asked for",
+        "primary": "the one action they came for",
+        "iconActions": "wordless actions, max 4, rendered joined at -1px",
+        "actions": "named actions. Past the width budget they move into ⋯",
+        "maxVisible": "the ceiling; the ResizeObserver only lowers it",
+        "onClear": "Escape, the ✕, and clearing the last row",
+        "label": "(n, all) => string",
+        "density": "default | compact. `compact` is the reference bar for a narrow column: select-all · Bulk Actions ▾ · rule · count · ✕, with the primary action, the icon trio and every named action collapsed into that one menu. It subsumes maxVisible and drops the Esc hint (the key still works — the document listener does not know about density)",
+        "onToggleAll": "(next: boolean) => void — renders the select-all checkbox at the head of the compact bar and receives the state it should move TO. Its own checked/indeterminate state is DERIVED from count vs total, never passed, so the tick cannot disagree with the number beside it"
+      },
+      "source": "zf-action-bar.md §2.26 — a 37-node group of raw rectangles, no component, no auto-layout, NO bound paint. §2: the count is 4.39:1, a 1.4.3 fail on the one number the bar exists to report. §4.2: 'Selected' in pure #000000 (19.32 ΔE), the close glyph in #FE4242 (30.75 ΔE, destructive red on a control that destroys nothing), button strokes at 1.45:1, and three stacked shadows the first of which is a 1px hard-edged outline. §10 defect 5: two controls at two different y, NEITHER centring in a 48px bar. All six rebuild contrast figures and all three ΔE values reproduce against our primitives."
+    },
+    {
+      "name": "PageChrome",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The cell a PageHeader and an ActionBar share. One fixed block-size equal to the taller (64 vs 48), the header hidden rather than unmounted so it keeps its state, and no autoFocus anywhere — focus must not cross the swap.",
+      "props": {
+        "children": "the <PageHeader>. Always rendered; hidden while `bar` is present",
+        "bar": "the <ActionBar>, or nothing. Present means a selection exists"
+      },
+      "source": "zf-action-bar.md §12 — 'the first component that cannot be specified without saying something about the page around it'. Rule 1: without the fixed cell the table jumps 16px on the first click. Rule 2: unmounting the header throws away the view switcher and a half-typed search. Rule 3: moving focus on a value change is 3.2.2, and §7 calls it the most common bug in this pattern."
+    },
+    {
+      "name": "MiniList",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The left column of a split view — a 353px panel with a toolbar that does not scroll and a listbox that does. A NAVIGATION control, not a list of links: selection drives a route and must never scroll the list or lose its position. Rows are a fixed 99 so long lists can be virtualised.",
+      "props": {
+        "label": "string — names the listbox",
+        "items": "MiniListItem[] — { id, name, amount?, meta?, status?, statusVariant? }. `status` is the badge's text and `statusVariant` is which StatusBadge draws it. `meta` caps at three: past that it wraps and the row stops being 99",
+        "activeId / onActivate": "the record being READ — the route",
+        "selection": "{ selected, onChange } — the records being ACTED ON. Present means checkboxes; ticking one must not navigate",
+        "views / viewId / onViewChange": "the toolbar switcher",
+        "onCreate": "the primary + in the toolbar",
+        "moreEntries": "MenuEntry[] for the ⋯",
+        "bar": "an <ActionBar density=\"compact\"> while a bulk selection exists. It belongs on the same side as the checkboxes that filled it: the selection is a fact about THIS list, and putting its bar in the detail column makes the user look away from what they are ticking. PageChrome's three rules hold — the 56px cell never changes height, the toolbar is hidden rather than unmounted so the view switcher keeps its state, and there is no autoFocus anywhere (3.2.2 fires on every checkbox click)"
+      },
+      "source": "zf-mini-list.md §2.28 — 75 raw nodes across two boards, one a #D9D9D9 placeholder the panel was drawn on. §4.4: the status is #00B050 at 12px, 2.87:1, a 1.4.3 fail on the field that says what state the record is in. It is now a StatusBadge, whose worst pairing is 5.80 — the coloured Text it replaced only reached 4.52, and 4.01 on the selected row. The separator is drawn THREE ways and there are 24 unstyled text nodes at five sizes, one of them 15.75/22.05 — a scale artefact, not a size. All nine contrast figures reproduce. THE ACTIVE ROW IS surface/hover, not surface/selected: that role is 1.13 Light and 1.02 Dark, where the selected row is fractionally DARKER than its neighbours and reads as receding. hover is 1.08 / 1.07, so the Dark pane gains. The 2px primary leading edge is gone; the active row's own hover steps to surface/pressed so pointing at it still gives feedback. 99 = 12 + 20 + 6 + 16 + 10 + 22 + 12 + 1, the 22 being the badge."
+    },
+    {
+      "name": "SplitView",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The two-column detail view — a MiniList on the left, the record it points at on the right. Each column scrolls on its own; neither scrolls the other.",
+      "props": {
+        "list": "the left column — a <MiniList>. Owns its own width and its own edge",
+        "children": "the record. Gets min-w-0 and its own scroller"
+      },
+      "source": "No md on disk. Three declarations, each a bug already paid for elsewhere: min-h-0 on the row (without it both columns grow, the PAGE scrolls, and the mini list's toolbar leaves the screen); min-w-0 on the detail column (without it a wide table sets min-content width and shoves the fixed 353px list off the left edge, where there is no way to scroll back to it); and no knowledge of the list's width or edge, which MiniList owns. zf-mini-list.md §5 is the requirement it protects — 'selecting a row does not re-render, scroll, or lose its position'."
+    },
+    {
+      "name": "ReorderList",
+      "category": "data-display",
+      "status": "stable",
+      "use": "An ordered list of things the user is authoring, where the order IS part of the content. Reorder by dragging the grip or by focusing it and pressing the arrow keys; optionally select a row, and optionally remove one.",
+      "props": {
+        "items": "id + label, plus `locked` for rows pinned to the front that cannot move or be removed",
+        "onReorder": "the whole next order — controlled, this component holds no copy",
+        "activeId / onActivate": "the row being READ, the way MiniList's activeId is. Makes each row a button. NOT selection: there is no bulk-action concept here",
+        "onRemove": "adds a remove control revealed on hover or focus. Omit for a list nothing can be removed from",
+        "numbered": "1-based position, renumbered as rows move",
+        "leading / trailing": "per-row slots — ColumnConfig's checkbox is a `leading`"
+      },
+      "source": "No md — there is no design source for a reorder list anywhere, which ColumnConfig already had to say when it invented the behaviour. This is that logic extracted so it exists once. Drag is the pointer's SHORTCUT and never the mechanism: a list that only reorders by dragging is a 2.1.1 failure, so the grip is a real button in the tab order and the arrow keys move the row. setPointerCapture rather than HTML5 draggable — draggable cannot be made to work on touch, needs a drag image nobody wants, and reports the element under the cursor instead of where the pointer is. A locked row is a FLOOR, not a wall: moves are clamped into the free region rather than refused at its edge, because refusing meant one locked row mid-list stopped anything being dragged past it in either direction. Every move announces into a polite live region — without it the arrow key is silent and indistinguishable from a dead key. Hover-revealed controls use opacity and keep their box: a control that unmounts leaves the tab order, and one that appears on hover reflows the row under the pointer."
+    },
+    {
+      "name": "RichTextEditor",
+      "category": "form",
+      "status": "stable",
+      "use": "A formatted block of prose the user authors — bold, italic, underline, lists, indent and links, with an optional character counter. The same value/onChange surface as Textarea.",
+      "props": {
+        "value / onChange": "an HTML string, controlled",
+        "maxLength": "counted in CHARACTERS of visible text, not bytes of HTML, and enforced at beforeinput rather than by truncating after the fact",
+        "counter": "shows used / maxLength; announced only within 10% of the limit",
+        "rows": "body height in lines before it scrolls",
+        "placeholder": "a real sibling element, never ::before — generated content on a contenteditable gets selected and copied"
+      },
+      "source": "No md. contenteditable + document.execCommand: deprecated on paper, implemented by every shipping browser, and the only route to bold/italic/lists costing no dependency — TipTap or Lexical is 90-150kB and a schema, which is a product decision rather than a component one. The value/onChange surface is deliberately Textarea's, so swapping the engine later touches this file and no other. THE CARET: a controlled contenteditable is not a controlled input — writing innerHTML every render puts the caret at 0 on every keystroke, so the DOM is written to only when the incoming value differs from what the element already holds. Formatting state is read back off the document with queryCommandState on every selectionchange, never tracked locally: local state drifts the moment the caret moves into text that is already bold. B/I/U are LETTERFORMS, not icons — the control is a sample of what it does. The other six glyphs are roster names with no geometry and render the dashed placeholder until the exports land. Toggles carry aria-pressed; one-shot actions (link, unlink, indent) must not, because aria-pressed=false claims a switch that is off."
+    },
+    {
+      "name": "Progress",
+      "category": "feedback",
+      "status": "stable",
+      "use": "A determinate progress bar — how far along a thing is, as a fraction. Introduced by ZF-UPLOAD.md §11 as a system primitive so the next component that needs one does not draw a second.",
+      "props": {
+        "value": "0-100, clamped — a caller dividing by a zero total should not paint outside the track",
+        "label": "REQUIRED. Names what is progressing (\"Uploading receipt-08.pdf\"), never \"Progress\"",
+        "tone": [
+          "default",
+          "success",
+          "danger"
+        ]
+      },
+      "source": "ZF-UPLOAD.md §11, §14.3, §14.5. DETERMINATE ONLY: an indeterminate bar is a different component wearing the same shape — it animates forever, cannot answer \"how far\", and its accessible form OMITS aria-valuenow rather than setting it, which is a different contract. Open item 51 lists indeterminate, sizes and a label slot as unbuilt. min-inline-size 48 is load-bearing: §14.5 measured the bar as the only shrinkable item in a flex meta row, absorbing the whole cost of a long percent string — 3.72px at 90 characters, and 0 at 120 (which a localized byte string reaches), pushing 140px of text past the row's border unclipped. role=progressbar with aria-valuenow, and NEVER aria-live: a percentage announced on every tick is unusable. In forced colors both track and fill are backgrounds and backgrounds flatten, so the bar vanishes entirely; index.css restores it off [data-zf-progress] with a real border and Highlight, kept out of the component because rule 1 keeps colours out of component files."
+    },
+    {
+      "name": "StepProgress",
+      "category": "feedback",
+      "status": "stable",
+      "use": "How many of a FIXED, COUNTABLE set of steps are done — a get-started checklist, a setup flow. Segments, not a bar: the count is the content and a reader can count them without reading the number. Use Progress for a continuous fraction.",
+      "props": {
+        "value": "How many steps are done. Clamped and truncated into 0..total — a caller that counts wrong must not paint outside the set",
+        "total": "How many steps there are, and so how many segments are drawn. Floored at 1",
+        "label": "REQUIRED. Names what is being completed (\"Zoho Books setup\"), never \"Progress\". The accessible name is \"<label>: N of M steps completed\" — a count, not a percentage"
+      },
+      "source": "Its own contract, not a Progress variant: role=\"group\" with a counted name, an integer domain, and segments whose number IS the step count. Fusing the two would give one component a prop that silently changes its ARIA role."
+    },
+    {
+      "name": "Upload",
+      "category": "form",
+      "status": "stable",
+      "use": "A file drop zone with a source picker and the list of what landed. The trigger button is the primary path and the drop zone is layered on top of it.",
+      "props": {
+        "files": "UploadFile[] — id, name, size, state (queued · uploading · complete · error), sent, error, kind",
+        "size": "default (280 floor) · compact (178) — compact once files are listed, because a 280 zone is dead space by then",
+        "maxSize": "bytes. Over it, the file is rejected to the ZONE and never becomes a row",
+        "accept / multiple": "straight through to the input",
+        "sources": "MenuEntry[] appended to the caret menu after \"From My Desktop\"",
+        "onAdd / onRemove / onRetry / onCancel": "the four things that can happen to a file"
+      },
+      "source": "ZF-UPLOAD.md. §1.1 decides the architecture: pointer drag has no keyboard equivalent — not a poor one, NONE — so the trigger is a real button driving a real input[type=file] and the drop zone is a convenience. A div with onDrop and a click handler passes casual review because it works with a mouse. §8's four drag bugs are all handled: preventDefault on dragover AND dragenter (without it on dragover, drop never fires); a DEPTH COUNTER for dragleave, which fires crossing out of every descendant and makes a bare reset strobe; types.includes('Files') because dragging text fires the same events and the file list is unreadable until drop; and a click guard so the trigger does not open the picker twice. §13.1: e.target.value='' after every change, or the same file picked twice in a row fires nothing. §9.2: a client rejection goes to the zone, not the list — it has no id and nothing to retry. §10.2: the input is sr-only, never display:none, and tabIndex=-1 with the button carrying focus. §14.4: the zone is position:relative or the absolutely-positioned input resolves against the initial containing block and drifts 939px away inside a scroller. §14.1: grid-cols-1 on the list comes FIRST — without it every min-w-0 below is dead code. Disabled uses border/strong not border/disabled: verified in our own tokens at 1.06:1 for the documented pair and surface/disabled identical to surface/sunken in BOTH modes, so the fill contributes nothing — open item 49. The cloud-provider strip is NOT built: MenuEntry is MenuItem | {separator} with no custom-node escape, and seven brand-logo buttons inside role=menu breaks the ARIA contract."
+    },
+    {
+      "name": "SettingsBar",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The bar at the top of the settings area. It REPLACES TopBar for as long as the user is in settings — it is never stacked beneath it. Owns the scroll region the sticky bar needs.",
+      "props": {
+        "title": "the settings area's <h1>. Truncates, with the full string kept in the title attribute",
+        "mark": "the product's own logo as a node (an instance swap in Figma). A brand asset: not a ZF icon, never recoloured",
+        "showSearch / showClose": "both optional; the bar still names where you are without them",
+        "onSearch / onClose": "onClose also fires on Escape, guarded so it does not fire from inside the search",
+        "children": "the settings content that scrolls under the bar"
+      },
+      "source": "ZF-SETTINGS-BAR.md. THE SWAP IS THE DESIGN: entering settings exchanges one full-width bar for another, which is what says the user has left the product. The gutter stays at TopBar's 20 so nothing shifts sideways; the height goes 48 -> 72 deliberately, because a vertical change reads as a mode change where a horizontal one reads as a glitch. Three-track grid minmax(0,1fr) auto minmax(0,1fr): the search is centred on the BAR, not between the clusters — a flex row with spacers lands 5px off and DRIFTS as the title's length changes. minmax(0,1fr) rather than 1fr because a bare 1fr takes its content as an automatic minimum, so the brand cannot shrink and overlaps the search (measured 1590px of brand in a 586px track, text-overflow never engaging); the spec's literal 562px clamp is worse still, overlapping by 220px at 1024. The hairline is a box-shadow, not a border: a 1px bottom border sits inside a 72px border-box, so align-items:center lands every child half a pixel high. Placeholder is text/secondary, NOT text/placeholder — verified against our own palette at 2.54:1 on the rest fill and 2.39:1 on hover, where the 2.85 figure the audits quote is against a white that never occurs here. The hover border moves to border/default because border/divider IS surface/pressed, which rendered the field borderless on hover (open item 54). Sticky is driven by an absolutely-positioned 1px sentinel and one IntersectionObserver, not a scroll listener; dev builds assert both that only one role=banner exists and that no ancestor clips overflow, since either silently breaks the component. BOOKS, 7 Dec 2026: the band is now Books' .settings-dboard-header at both levels (templates/settings.hbs, layout.scss) — white with a 1px settings/band-edge, rounded 0 0 16 16, the 0 4 20 shadow; content 98% wide; the mark is a button that closes settings; a 40px rule; at level 1 a bordered back button (accountant.scss .zb-branded-back-button) beside, not instead of, \"All Settings\" + org; a 300x40 settings/well search with the centred 14px placeholder \"Search settings ( / )\" that grows to 350 on focus, `/` focuses it; Close Settings on settings/well with Books' #FF5273 cross."
+    },
+    {
+      "name": "SettingsPage",
+      "category": "pattern",
+      "status": "stable",
+      "use": "The settings directory — every settings destination in the product, grouped into cards and colour-coded by category. The default landing page for the settings area, rendered inside SettingsBar.",
+      "props": {
+        "sections": "SettingsSection[] -> cards -> groups -> links. Section title is an h2, group title an h3, links a real <ul> of <a href>",
+        "query": "filters IN PLACE. Empty groups, cards and sections drop out; the match covers the group title as well as the link labels",
+        "tone": "per group: blue | green | orange | red, mapped to chart/1, /4, /5, /7"
+      },
+      "source": "ZF-SETTINGS-PAGE.md. It is a nested LIST, not a grid of widgets — exactly one interactive element (the link row) and everything else structure, which is what decides the markup. TONE IS CATEGORICAL, never status: a red 'Taxes & Compliance' is indistinguishable from an error and an orange 'Setup' reads as a warning, so it uses chart/* which carries no semantic weight. Verified against our palette: chart/1 /4 /5 /7 match the spec's values exactly, and the mock's four hand-picked tints ARE those values at 12% to within 5/255 per channel — so the tint is one rule applied to the ramp, not four values to maintain. EVERY WIDTH IS A FRACTION: the mock's 236px card looks like 1292-32 but the section is border-box with a 1px border, so its content box is 1258 and five fixed 236s overhang by 2 — third time this has bitten (see zf-product-table §4.0 and zf-settings-bar §8.3). The section backdrop is a DISSOLVE finishing at 50% of the section height, not an even wash; the section has no bottom padding so cards end flush on its border. The group icon and every link label share one edge at card+21 (1 border + 4 card padding + 16 inner), derived from one padding value, and the <ul> reset is load-bearing: without it the labels land at card+61. Links are 36px rows, not the mock's bare text — no hover, no focus ring and a 16px target is wrong on a page that is nothing but ~70 links. outline-offset is -2px because the rows abut and an outline paints outside the border box at any offset. Breakpoint is 1000, not Tailwind's lg 1024."
+    },
+    {
+      "name": "SettingsNav",
+      "category": "pattern",
+      "status": "stable",
+      "use": "The settings rail at level 1 — the same links the SettingsPage cards hold, folded into a two-level disclosure tree in a 240px panel.",
+      "props": {
+        "sections": "SettingsNavSection[] -> groups -> children. THE SAME array SettingsPage renders as cards (§8.1); if the two ever disagree the user has found a bug",
+        "currentId": "the leaf id for the current route. The open branch is DERIVED from it, not from a click, so a deep link finds its group already open",
+        "onNavigate": "called with the leaf. Omit to let the <a href> navigate"
+      },
+      "source": "ZF-SETTINGS-NAV.md §3. NOT a variant of Nav: that is a 30px row at radius 6 with a collapsed mode and a logo well; this is 40 at radius 8 with two levels and no collapse — one `mode` prop would switch nine geometry values at once. What they DO share is the indent: the 14px chevron gutter is chrome/nav-chev-slot, Nav's own token, so the two rails indent identically, and the caret ships at size=\"caret\" (7.5) for the same reason — the mock's 10 is on neither the icon ramp (12·14·16·20·24) nor the scale. Group and leaf are ONE element differentiated by aria-expanded and aria-current; the 14px gutter is reserved on leaves too, which is what keeps every label on one edge at panel+34, so the empty span on a leaf is load-bearing. Disclosure, never role=tree: tree costs the <a href> that gives middle-click and open-in-new-tab. VERIFIED AGAINST OUR TOKENS: the selected row's focus ring CANNOT be focus/ring — focus/ring and primary/default are both #3874EB in Light so the ring is invisible, and in Dark they differ but only at 1.31:1, failing 1.4.11 either way; it ships primary/on-primary at 4.32:1 Light and 6.57:1 Dark. All three hover steps are faint by design (1.079, 1.064, 1.269, all reproduced exactly) and that is not a WCAG failure — no floor applies to a hover fill and it is never the sole affordance; surface/hover stays rather than a local substitution, which would collide with the open-group fill and strand the rail off-system when open item 64 re-spaces the ladder. [aria-expanded=true]:active is restated deliberately: without it the open rule out-orders :active and an open group has no pressed feedback at all. BOOKS, 7 Dec 2026: rows are now Books' .settings-navbar exactly — 11/500 uppercase 0.4px #6C7184 section titles at 25 10 10; group heads padding 8 radius 10 with Books' 8px ac-down-open-mini caret (rotated -90 when closed, 0.5s) and a 14px label, 500 on #F7F7FE when open or holding the current page; links 14px at padding 8 10 8 26, radius 8, 4 apart, current = 500 white on #408DFB (3.27:1, Books' own colour, recorded not fixed)."
+    },
+    {
+      "name": "SettingsShell",
+      "category": "navigation",
+      "status": "stable",
+      "use": "Settings level 1 — the bar across the top, the SettingsNav rail on the left and the chosen settings page in the body, separated by a 2px gutter.",
+      "props": {
+        "sections / currentId / onNavigate": "passed straight to SettingsNav",
+        "onBack": "returns to level 0. The rail unmounts and the bar's left slot reverts to the title",
+        "header / footer": "grid rows OUTSIDE the scroller, so a page header needs no sticky at all",
+        "children": "the scrolling body content"
+      },
+      "source": "ZF-SETTINGS-NAV.md §2. 2 + 240 + 2 + 1266 + 2 = 1512, exact. The 2px gutter and the 12px radius are a PAIR — a 12 radius at a 0 gutter is a sheet with notched corners, a 2 gutter at 0 radius is a sheet with hairlines. minmax(0,1fr) on the panel row is DEFENSIVE, NOT load-bearing, which is the opposite of the house reflex: both row-3 items are scroll containers so their automatic minimum is already zero (CSS Grid §6.6) and the spec measured 1fr and minmax(0,1fr) byte-identical; overflow-y:auto is the actual scroll guard. The body's overflow:hidden does NOT break sticky — measured, sticky sticks fine to a clipping scrollport; what kills it is an INTERMEDIATE clipping wrapper between the sticky element and its scroller — which is why header is its own grid row rather than a sticky child. The skip link is position:fixed and never static-on-focus: in a grid, static enrols it as a grid item and auto-placement drops it into a 2x2px gutter cell, 97% painted over. Below 900 the rail becomes a drawer and MUST restate inline-size — a fixed element forfeits the grid track's width and falls to shrink-to-fit at 192.48. The drawer's trap is `inert` on the bar and body, which is the same mechanism Modal's native <dialog> showModal() uses, rather than swapping the rail for a <dialog> at one breakpoint. BOOKS, 7 Dec 2026: grid is Books' .settings-main — rail flush at the start, 2px to the page, 3px under the band, panels to the bottom, radius 10, on settings/canvas #F0F2F6. Takes `org` for the band. Its footer row is a FormFooterHost, so a page's FormFooter lands under the scroller inside the rounded panel."
+    },
+    {
+      "name": "FormFooter",
+      "category": "action",
+      "status": "stable",
+      "use": "A form's Save / Cancel row pinned to the bottom of the page panel; the form scrolls under it. Inside a SettingsShell it portals into the shell's footer row; elsewhere it is sticky at the bottom.",
+      "props": {
+        "children": "the actions — the primary Button first, then Cancel",
+        "className": "string"
+      },
+      "source": "zohobooks_web .btn-toolbar.fixed-actions (txn-creation.scss, settings.scss; templates/settings/ai/preferences.hbs): white, 1px #EEEEEE top edge, 0 -4px 5px -3px at 10%, padding 15, buttons 10 apart, bottom corners from the panel's radius 10."
+    },
+    {
+      "name": "Toast",
+      "category": "feedback",
+      "status": "stable",
+      "use": "A short confirmation or error after an action — \"MCP access has been updated.\", \"Successfully Copied\". Wrap the app in ToastProvider and call useToast().success / .error / .info; success and info clear after 2s, an error waits for its close button. One at a time.",
+      "props": {
+        "tone": "'success' | 'error' | 'info'",
+        "message": "ReactNode",
+        "onClose": "() => void — shows the close cross",
+        "ToastProvider duration": "ms a self-clearing toast stays (2000)",
+        "useToast()": "{ success, error, info, dismiss }"
+      },
+      "source": "@zoho/zf-ember-notification (addon.scss, zf-notification.hbs): fixed 25 from the top and centred, 2px white border, radius 12, 0 4px 12px #D7D5E2, padding 10; a 32 tile (#22B378 / #F7525A / #1894DC) with a white 13 glyph; message 10 either side, max 325. A manual popover so it paints above open dialogs; the live region is filled a frame after it shows."
+    },
+    {
+      "name": "ToastProvider",
+      "category": "feedback",
+      "status": "stable",
+      "use": "Wrap the app once (Books.tsx does) so any screen can raise a Toast with useToast(). Renders the single toast layer — a manual popover fixed 25px from the top, centred, above open dialogs.",
+      "props": {
+        "children": "the app",
+        "duration": "ms a self-clearing toast stays — Books' clearDuration, 2000"
+      },
+      "source": "@zoho/zf-ember-notification's zf-notification service + container. One toast at a time; a new one replaces the one showing."
+    },
+    {
+      "name": "useToast",
+      "category": "feedback",
+      "status": "stable",
+      "use": "Raise a toast: useToast().success('MCP access has been updated.'), .error(message) (stays until its close button), .info(message), .dismiss(). Must be under a ToastProvider.",
+      "props": {
+        "success / error / info": "(message: ReactNode, { autoClear? }) => void",
+        "dismiss": "() => void"
+      },
+      "source": "Books' notificationService.success / .error (zf-notification service): success autoClear 2000ms, error autoClear false."
+    },
+    {
+      "name": "Popover",
+      "category": "overlay",
+      "status": "stable",
+      "use": "A panel hanging under the control that opened it — Books' shared dropdown look (padding 4, radius 6, 1px #EBEAF2, 0 7px 12px #D7D5E2, max 400 tall). Portalled and fixed, so it takes no layout slot; outside press or Escape closes it and Escape refocuses the trigger.",
+      "props": {
+        "anchor / open / onClose / label": "the trigger element (TopBar handlers pass it), state, name",
+        "placement": "'bottom-start' | 'bottom-end'",
+        "gap": "'near' (Books' mt-2, 7px) | 'far' (mt-4, 17px — Recent Activities)",
+        "width": "'menu' (240–300) | 'wide' (335, the search scope list) | 'auto' (Quick Create)",
+        "inset": "'default' (4px) | 'flush'"
+      },
+      "source": "zohobooks_web dropdown.scss, app-variables.scss (dropdown vars), @zoho/ember-dropdown placement. Learned from Menu's wrapper bug: anything rendered in place in a flex row becomes a flex item."
+    },
+    {
+      "name": "DropdownList",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The rows inside a Books dropdown: 13px #333850 rows, #408DFB with white text on hover/highlight, #E9EBF3 + blue tick for the chosen one (select), an optional 14px entity glyph and 8px uppercase tag, and sticky footer rows with a shortcut hint. Arrow keys, Home and End move between rows.",
+      "props": {
+        "label": "string",
+        "items": "{ id, label, icon?, tag?, selected?, onSelect }[]",
+        "select": "boolean — radio rows with a tick",
+        "footer": "{ id, label, icon?, hint?, onSelect }[] — Advanced Search / Search across Zoho",
+        "empty": "ReactNode"
+      },
+      "source": "zohobooks_web dropdown.scss (items 7 10, radius 6, 2 apart), layout.scss .recent-activity-menu (tag 8px #6C718A, indent 19), zb-layout.scss .quick-search-menu / .adv-search (8 5 8 10, #F8F8F8 hover), search-field.hbs (em hint on #E9EBF3)."
+    },
+    {
+      "name": "Flyout",
+      "category": "overlay",
+      "status": "stable",
+      "use": "Books' 400px right panel under the top bar — Organizations, Refer and Earn, Notifications, My Profile, All Zoho Apps. Dims the page but not the bar (#191C29 at .7, or #14192F at .5 for apps), slides in 0.3s, a caret points at the trigger. Not modal: the bar stays live so another control swaps the panel. Escape or a press on the dimmed page closes and refocuses the trigger.",
+      "props": {
+        "open / onClose / label": "state and name",
+        "anchor": "HTMLElement — the caret points at it, focus returns to it",
+        "backdrop": "'default' | 'apps'",
+        "caret": "'band' | 'soft' | 'plain' — matches the panel's top edge"
+      },
+      "source": "zohobooks_web zb-layout.scss:67-110 (.flyout-sm, slide-in), bt-modals.scss:72-74 (backdrop), layout.scss:1912-1940 (.arrow-bottom), common/sidebar-wormhole."
+    },
+    {
+      "name": "FlyoutHeader",
+      "category": "overlay",
+      "status": "stable",
+      "use": "A Flyout's sticky header: the title at 16 medium, optional actions, Books' red 12px close, an optional row under it (tabs), on #F7F7FE (band), #F9F9FB (soft) or white, over a #EBEAF2 rule.",
+      "props": {
+        "title / onClose / closeLabel": "content and close",
+        "tone": "'band' | 'soft' | 'plain'",
+        "size": "'default' (20/10 padding) | 'tall' (65px, All Zoho Apps)",
+        "actions": "ReactNode — Manage, preferences",
+        "children": "ReactNode — the row under the title"
+      },
+      "source": "zohobooks_web orglist-topband.hbs .orglist-header-section, user-notifications.hbs .notification-header, close-icon.svg."
+    },
+    {
+      "name": "QuickCreateMenu",
+      "category": "navigation",
+      "status": "stable",
+      "use": "Books' + menu: sections side by side, 12px uppercase #6C718A headers with their glyphs, each section's items in up to 12 rows that flow into further columns, 200-wide links with the thin plus (#B0ADBD, #408DFB on hover). Put it in a Popover width=\"auto\" placement=\"bottom-end\".",
+      "props": {
+        "sections": "{ id, label, icon (12px mark), items: { id, label, onSelect }[] }[]",
+        "label": "string"
+      },
+      "source": "zohobooks_web topband-quick-create.hbs, quick-create-element.hbs, layout.scss:2227-2253 (.multi-col-dropdown: header 21 15 15, items 5 18, 12-row grid, 5 gap), .dropdown-menu-center (max 1040)."
+    },
+    {
+      "name": "OrgSwitcherPanel",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The Organizations flyout's contents: header with Manage and close, \"My Organizations\", and one row per org — 40px tile, name, \"Organization ID: …\" with a copy button and the plan — the current org on #F9F9FB with Books' blue filled tick.",
+      "props": {
+        "orgs": "{ id, name, orgId, plan?, current? }[]",
+        "onSelect / onCopyId / onManage / onClose": "actions",
+        "orgMark": "ReactNode — Books' zfi-org glyph",
+        "title / sectionLabel / manageLabel / idLabel / copyLabel": "strings"
+      },
+      "source": "zohobooks_web orglist-topband.hbs, orglist-topband-row.hbs, zb-layout.scss:954-976 (.orglist-topband .orgs)."
+    },
+    {
+      "name": "NotificationsPanel",
+      "category": "feedback",
+      "status": "stable",
+      "use": "The Notifications flyout's contents: header with the preferences cog and close, Books' dashed tabs (the current filter with a caret menu, Mentions), Mark All as Read while anything is unread, and the empty state with Books' art and \"Uhh... There are no notifications at the moment.\"",
+      "props": {
+        "filters": "string[] — the first is the default",
+        "unread / onMarkAllRead / onPreferences / onClose": "state and actions",
+        "children": "rows, when there are any",
+        "emptyArt / emptyText": "the empty state",
+        "marks": "{ cog, markRead, caret }"
+      },
+      "source": "zohobooks_web user-notifications.hbs, layout.scss:5529-5548 (.nav-tabs-dashed)."
+    },
+    {
+      "name": "ReferPanel",
+      "category": "pattern",
+      "status": "stable",
+      "use": "The Refer and Earn flyout's contents: the #F7F7FE band with the referral art, the heading in #165077, the offer between dashed rules in #FF3E3E, the Refer and Earn button, then How does it work?, the steps and the terms link.",
+      "props": {
+        "art / heading / offer / cta / onRefer": "the band",
+        "howTitle / steps / limit / terms / onTerms": "the explanation",
+        "onClose / closeLabel": "close"
+      },
+      "source": "zohobooks_web referral-component.hbs (inline colours #165077 / #FF3E3E), settings/common.properties zb.new.referral.*."
+    },
+    {
+      "name": "ProfilePanel",
+      "category": "pattern",
+      "status": "stable",
+      "use": "The My Profile flyout's contents: header (photo, name, email, close, User ID • Organization ID, My Account / Sign Out), the six help tiles with duotone art that recolours on hover, Accessibility Preferences, Need Assistance? rows, What's New, the three guide tiles and the mobile-app QR footer.",
+      "props": {
+        "user": "{ name, email, userId, orgId, photo? }",
+        "onClose / onMyAccount / onSignOut": "actions",
+        "tiles / accessibility / assistance / guides": "ProfileLink { id, label, icon, caption?, onSelect? }",
+        "assistanceTitle / whatsNew / mobile": "sections",
+        "marks / labels": "glyphs and strings"
+      },
+      "source": "zohobooks_web orgprofile-topband.hbs, zb-layout.scss:1044-1150 (.profile-menu-svg duotone, .top-profile-menu-item, .bottom-profile-menu-item, .assistance-menu-item, .mobile-qr)."
+    },
+    {
+      "name": "AppsPanel",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The All Zoho Apps flyout's contents: a 65px header with a search toggle and close, FINANCE APPS cards (#F9F9FB, #E9EBF6 edge, radius 10, 34px logo, name, description), then Other Apps by category four to a row. Search narrows both lists by name.",
+      "props": {
+        "finance": "{ id, name, description, logo, href }[]",
+        "categories": "{ id, title, apps: { id, name, logo, href }[] }[]",
+        "marks": "{ search, close, arrow, caret }",
+        "onClose": "() => void"
+      },
+      "source": "@zoho/zf-products-menu zf-products-menu.hbs/.js (labels, categories), addon.scss and _app-logo.scss (logos cropped from its sprites into public/illustrations/books/topbar/apps)."
+    },
+    {
+      "name": "IntegrationCard",
+      "category": "data-display",
+      "status": "stable",
+      "use": "One third-party provider on a settings page — brand mark, name, description and a single action. Three of these are the AI Integration setup tab.",
+      "props": {
+        "mark": "the provider's BRAND mark as a node — an <img> from public/brand/, 40x40, on a surface/plate ground that does not flip with the pane. Not an Icon",
+        "name / description": "body-lg and body-sm/tertiary",
+        "actionLabel / onAction": "the one primary action, a Button at size md",
+        "trailing": "replaces the action — a StatusBadge for a connected provider. Two primaries on one row is never right",
+        "badges": "StatusBadges beside the name — they describe the provider, so they are not in `trailing`",
+        "embedded": "the row with no card of its own (no border, shadow, radius, fill, padding or measure), for when a parent card already draws one"
+      },
+      "source": "Figma 313:27685, Settings > AI Integration > Setup. THE PLATE IS NOT AN ICON SLOT: `mark` holds a third-party brand mark, which carries its own colour by contract (Anthropic #D97757, Gemini a four-colour gradient) and must not be recoloured — so it cannot come from `Icon`, does not take a slot from the icon ramp (12·14·16·20·24), and ships from public/brand/ as a file. icons:sync would reject these anyway: it wants a 16-unit viewBox and a single `d`, and these are 40-unit marks of masks, gradients and blur filters. CLAUDE.md keeps icons out of public/ because a file cannot inherit currentColor; for a brand mark that is the point. Colours resolved against our roles rather than copied: the mock's #E9EAF5 plate border IS border/divider exactly; #E3E7EF card border -> border/default (delta 9); #6C718A description -> text/tertiary (delta 8, measured 4.52:1 on surface/default, the tightest text on the page); #FAFAFC plate fill -> surface/plate, a role added to zf-colours.md for this and generated by tokens:sync. It is the ONE surface role that is the same value in both panes (neutral/100), because it sits under ink we do not own: a plate that darkened with the pane put OpenAI's pure-black mark at 1.24:1 on surface/sunken Dark, i.e. erased it. On the plate it is 20.14:1. Width is max-w, not fixed: the mock draws 900 in a 1210 body and a fixed width overhangs the moment the rail collapses — the same defect zf-product-table §4.0, zf-settings-bar §8.3 and zf-settings-page §9 each hit. The text column is capped at 480 inside the 900 card, which is what puts the description on two lines; at the card's full width it runs to one ~100-character line, past where the eye finds the next line reliably."
+    },
+    {
+      "name": "SettingsMatrix",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A feature per row, a control per column — the AI Integration Preferences tab. Fixed rows, no sort, no selection, every row holding live controls.",
+      "props": {
+        "columns": "the columns AFTER the feature column. Exactly three — the grid token defines four tracks and a different count silently misaligns every row, so it is asserted in development",
+        "rows": "id, title, description, cells keyed by column id, and an optional `note` strip inside the feature cell",
+        "featureHeader / label": "the first column's header, and the table's accessible name"
+      },
+      "source": "Figma 284:880 (Whatsapp Zia agent file) plus the merged target. NEITHER OF THE TWO TABLES, which is why it exists: CLAUDE.md says Table reads and ProductTable writes, and this does neither — it cannot sort, paginate or select, and no row can be added, removed or reordered and no cell takes free text. A fixed list of settings with one or two controls each. GRID WITH TABLE ROLES rather than a real <table>: a table's column widths need a <colgroup> of percentages, and a percentage is a raw value a screen may not pass, so the tracks live in --grid-template-columns-settings-matrix and the roles are supplied by hand — the same trade Table makes. Tracks are FRACTIONS (34/27/25/14) not pixels: the mock measures 404/329/298/171 in a 1202 body and fractions keep those proportions when the rail collapses, where a fixed width overhangs — the defect zf-product-table §4.0, zf-settings-bar §8.3 and zf-settings-page §9 each hit. minmax(0, Nfr) on every track because each holds shrinkable content; a bare Nfr takes its content as an automatic minimum and the feature description then refuses to wrap. Cells are items-start, not centred: two cells of different heights in one row would otherwise centre independently and nothing would line up across the table. The header uses `overline`, which is exactly what the mock draws (11 semibold upper, 0.6 tracking) and already carries the case and tracking so nothing is restated beside it. The row note sits INSIDE the feature cell rather than spanning the row, because it qualifies the feature and not the settings next to it."
+    },
+    {
+      "name": "CheckboxGroup",
+      "category": "form",
+      "status": "stable",
+      "use": "Several independent yes/no answers to ONE question — RadioGroup's sibling. A real <fieldset> + <legend>, so each option is announced with the question it answers.",
+      "props": {
+        "label": "the QUESTION, rendered as the <legend>",
+        "options": "{ value, label, description?, tag?, disabled? }[] — `tag` is Checkbox's qualifier ('Always on')",
+        "value / onChange": "string[], controlled. onChange returns the OPTIONS' order, never the click order",
+        "framed": "boolean — one bordered list with a rule between rows, for options that carry descriptions",
+        "hideLabel / disabled / name": "as RadioGroup",
+        "cards": "boolean — each option its own bordered card, 8 apart; a ticked card tints (showcase/option-selected). Books' enable-MCP dialog on Home. Wins over framed",
+        "options[].locked": "boolean — see Checkbox.locked"
+      },
+      "source": "Settings > AI Integration > MCP, ported from the live Books build (zohobooks_web, branch zoho_mcp). The MCP permission list: Read (locked on, 'Always on'), Create and Update, Delete. Books draws it framed because three stacked descriptions with only whitespace between them read as one paragraph."
+    },
+    {
+      "name": "StepList",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Instructions the reader follows in order in ANOTHER product. An <ol>. Not a Wizard or StepProgress — nothing is current, done or clickable.",
+      "props": {
+        "items": "{ id, title?, children?, content? }[] — `content` is non-prose under the instruction (a URL to copy), kept out of the text element",
+        "marker": "'number' (default) | 'timeline' (Books' server details: a 16 ring on tile/blue-* with a blue centre, steps rising in) | 'decimal' (Books' How to Setup: '1.' on 26 lines) | 'list' (Books' How to Connect: native numbers, 12/26)",
+        "label": "names the list when no heading above it does"
+      },
+      "source": "Settings > AI Integration > MCP, ported from the live Books build (zohobooks_web, branch zoho_mcp). 'How to Setup' (seven one-line steps, numbered) and the per-client set-up in the server details panel (titled steps, timeline). The number is drawn, not list-style: a native marker sits outside the box, ignores the type scale and cannot be centred on the first line."
+    },
+    {
+      "name": "Coachmark",
+      "category": "overlay",
+      "status": "stable",
+      "use": "'Do THIS first', pointed at the control that does it: the page dims, the target stays lit, a callout with a nose explains. zf-design-cannon.md §2.15's coach-mark Popover, which nothing had built.",
+      "props": {
+        "open": "boolean",
+        "anchor": "RefObject — the control being pointed at; the spot is drawn around it",
+        "title / description / actionLabel": "the callout; the one button dismisses",
+        "onDismiss": "Escape, the button, or a click on the dim",
+        "onTargetActivate": "a click on the spot itself — the user did the thing. Omit and it dismisses"
+      },
+      "source": "Settings > AI Integration > MCP, ported from the live Books build (zohobooks_web, branch zoho_mcp). A native <dialog> opened with showModal() — top layer, inert page — and NOT portalled, so a data-theme='dark' ancestor still themes it. The dim is the spot's own ring (shadow/coach-cutout, overlay/scrim spread 9999px): one element, the hole follows the radius, no mask. Callout 300 (chrome/coach) as Books draws it; it starts at the spot's left edge and flips above when there is no room below."
+    },
+    {
+      "name": "EmptyState",
+      "category": "feedback",
+      "status": "stable",
+      "use": "What a place is FOR before anything is in it: brand marks, a title, a description, a short checklist and the one action that fills it. Centred on a 560 measure.",
+      "props": {
+        "marks": "ReactNode[] — brand marks, each on a surface/plate plate (does not flip with the pane)",
+        "title / description": "title is an h2 by default (`headingLevel`)",
+        "checklist": "string[] — a real <ul>, LEFT-aligned inside the centred column so the ticks form a column",
+        "action": "the one action, usually a primary Button",
+        "art": "ReactNode — an illustration in place of the marks (MarkCluster)",
+        "checklistStyle / checkMark": "'ticks' | 'panel' — Books' MCP benefits panel (465, tile/blue-surface) with an 18 image check"
+      },
+      "source": "Settings > AI Integration > MCP, ported from the live Books build (zohobooks_web, branch zoho_mcp). The MCP Client tab while MCP is off: 'Bring Zoho Books into your AI assistant', three benefits, 'Enable MCP Connection'."
+    },
+    {
+      "name": "VideoCard",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A short tutorial: a thumbnail that plays it (ONE button, 'Play video: <title>'), the title, a line of what it shows, and an optional link.",
+      "props": {
+        "title / description / duration": "duration is drawn on the thumbnail and aria-hidden there",
+        "marks": "ReactNode[] — brand marks on the thumbnail joined by '+', instead of a frame grab that goes stale",
+        "onPlay": "() => void",
+        "link": "{ label, onClick, external? } — a tertiary Button; `external` adds the external-link glyph",
+        "theme": "'plate' | 'claude' | 'mcp' — Books' 104 x 64 tutorial thumbnails with 28 logo tiles"
+      },
+      "source": "Settings > AI Integration > MCP, ported from the live Books build (zohobooks_web, branch zoho_mcp). Thumbnail 104 x 64 (chrome/video-thumb-*), a 24 translucent play disc centred over the marks. The thumbnail is PINNED to data-theme='light', because the plate under it never flips and in Dark surface/inverse would turn the disc light."
+    },
+    {
+      "name": "ResourceCard",
+      "category": "data-display",
+      "status": "stable",
+      "use": "One thing you can add, as a TILE in a grid of its peers — icon tile, name, two lines, actions under the text. Exports ResourceCard and ResourceCardGrid. NOT IntegrationCard, which is a row.",
+      "props": {
+        "icon": "IconName | { src } — Books' server marks carry their own colour; drawn in an IconTile",
+        "tone": "'blue' | 'green' | 'orange' | 'purple' — Books' tile pairs (tile/*)",
+        "title / description / actions": "actions sit under the text; the text column is flex-1 so a row's actions align",
+        "ResourceCardGrid": "a <ul>; auto-fill with a 240 floor — three across the 900 column, then two, then one"
+      },
+      "source": "Settings > AI Integration > MCP, ported from the live Books build (zohobooks_web, branch zoho_mcp). The four Zoho MCP servers. If a second consumer of the tint appears, name a category/* role in zf-colours.md rather than borrow the avatar pairs twice."
+    },
+    {
+      "name": "ResourceCardGrid",
+      "category": "data-display",
+      "status": "stable",
+      "use": "The grid ResourceCards sit in. Public because ResourceCard is composed rather than configured — a screen cannot lay out a set of them without it, the same reason AccordionItem is public.",
+      "props": {
+        "children": "ResourceCards — each wrapped in an <li>; the grid is a <ul>",
+        "label": "names the list when no heading directly above it does"
+      },
+      "source": "grid-template-columns/resource-cards: auto-fill with a 240 floor, so three across the 900 MCP column, then two, then one. Tracks stretch and every card is h-full, so a row is one height."
+    },
+    {
+      "name": "PromoBanner",
+      "category": "feedback",
+      "status": "stable",
+      "use": "An invitation at the end of a page — mark, rule, title, one line, one action. NOT Banner: that is feedback with a live role; this announces nothing and is read in page order.",
+      "props": {
+        "mark": "a brand mark on a plate; the rule goes with it",
+        "title": "ReactNode — a highlight is Text tone='link', never a colour",
+        "description": "string",
+        "action": "one Button, or a secondary + primary pair as Books' home banner has",
+        "art": "an illustration tile (153 x 86, chrome/promo-art-*) in place of the mark and its rule — Books' MCP home banner",
+        "onDismiss / dismissLabel": "renders a 24px ✕ at the top-right; label defaults to Books' 'Close this banner'",
+        "tone": "'primary' | 'wash' (Books' home banner) | 'lilac' (Books' Create your own Zoho MCP Server: a 56 logo tile, 44 rule, promo/*)"
+      },
+      "source": "Settings > AI Integration > MCP, ported from the live Books build (zohobooks_web, branch zoho_mcp). 'Create your own Zoho MCP Server'. primary/subtle + primary/border in place of Books' 90° blue gradient: one flat role survives the pane switch and forced-colors."
+    },
+    {
+      "name": "DashboardPanel",
+      "category": "data-display",
+      "status": "stable",
+      "use": "One widget on a dashboard: a titled band (title + ONE control — a '+ New' menu or a period Select), a body, an optional footer link row. A named <section> region.",
+      "props": {
+        "title / description": "title is the region's name; description is Books' title tooltip, as the accessible description (no Tooltip component yet)",
+        "action": "the one header control",
+        "footer": "link row under the body",
+        "pad": "'default' | 'none' (a table edge to edge)",
+        "span": "'half' | 'full' inside a DashboardGrid — Books' col-6 / col-12"
+      },
+      "source": "Books Home dashboard (zohobooks_web app/templates/components/dashboard/*). Header band 48 (chrome/dashboard-head) on surface/sunken under border/divider — Books' #F9F9FB band."
+    },
+    {
+      "name": "DashboardGrid",
+      "category": "data-display",
+      "status": "stable",
+      "use": "The two-column grid DashboardPanels sit in; one column below lg. Public for the same reason AccordionItem is: the panel cannot be laid out without it.",
+      "props": {
+        "children": "DashboardPanels; `span` on each decides half or full row"
+      },
+      "source": "Books Home dashboard (zohobooks_web app/templates/components/dashboard/*). Rows stretch so side-by-side panels are one height."
+    },
+    {
+      "name": "StackedBar",
+      "category": "data-display",
+      "status": "stable",
+      "use": "One whole split into parts (dataviz's thin segmented bar) with a legend naming each part and its amount. Books' Total Receivables / Payables: Current vs Overdue.",
+      "props": {
+        "segments": "{ id, label, value, slot (chart/1–5, fixed per part), trailing? }[] — trailing is a control after the legend value (Books' ▾ aging buckets)",
+        "format": "amount formatter for legend, hover and accessible name",
+        "label": "the bar's accessible name"
+      },
+      "source": "Books Home dashboard (zohobooks_web app/templates/components/dashboard/*). 16 tall, fully rounded, 2px surface gap; zero parts draw nothing; all-zero shows the empty surface/sunken track."
+    },
+    {
+      "name": "AreaChart",
+      "category": "data-display",
+      "status": "stable",
+      "use": "One quantity over time: a 2px line over a 10% wash from a ZERO baseline. Books' Cash Flow.",
+      "props": {
+        "data": "{ label, value }[]",
+        "format / formatTick": "readout and table / axis (compact Indian units: 2 L, 1.5 Cr)",
+        "label / seriesLabel": "chart name / series name in the readout",
+        "slot": "chart/1–5",
+        "height": "px, includes the x-axis band"
+      },
+      "source": "Books Home dashboard (zohobooks_web app/templates/components/dashboard/*). Monotone curve (no overshoot below zero), clean ticks, hairline grid, crosshair snapping to the nearest month, ringed dot, visually hidden table twin. One series, so no legend box."
+    },
+    {
+      "name": "BarChart",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A few series compared across categories as grouped columns. Books' Income and Expense.",
+      "props": {
+        "categories": "string[]",
+        "series": "{ id, label, slot, values[] }[]",
+        "format / formatTick": "readout and table / axis",
+        "label": "chart name"
+      },
+      "source": "Books Home dashboard (zohobooks_web app/templates/components/dashboard/*). Columns ≤ 24, 4px rounded data end and square baseline, 2px surface gap between neighbours, legend above, hover per category band listing every series, hidden table twin. One axis only."
+    },
+    {
+      "name": "DonutChart",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A whole in up to five named parts, total in the hole, legend with every exact amount. Books' Top Expenses (md) and the Projects row ring (sm).",
+      "props": {
+        "slices": "{ id, label, value, slot }[] — ≤5; fold the rest into 'Other' first",
+        "centre": "{ caption, value } in the hole (md only)",
+        "size": "'md' (160, legend) | 'sm' (32, no legend)",
+        "format / label": "amounts / chart name"
+      },
+      "source": "Books Home dashboard (zohobooks_web app/templates/components/dashboard/*). dataviz deprioritises the donut (angles read worse than lengths); built because Books draws one, and the legend carries the exact reading. 2px surface gap between slices, hover dims the rest, hidden table twin."
+    },
+    {
+      "name": "PatternBand",
+      "category": "primitive",
+      "status": "stable",
+      "use": "A page's top band with a faint repeating illustration behind its content — Books' Home greeting and tabs over line-drawn finance doodles.",
+      "props": {
+        "pattern": "a single-colour SVG from public/, used as a MASK over border/divider so the doodles follow the theme; repeats horizontally at the band's height",
+        "children": "the band's content"
+      },
+      "source": "Books Home (zohobooks_web). home.scss .home-tab-sticky.books-bg paints home-header-bg-books.svg as a background at fixed #EEF, which glares on a dark pane; masking it over a role keeps it the faint rule colour in both."
+    },
+    {
+      "name": "ChartKey",
+      "category": "data-display",
+      "status": "stable",
+      "use": "The small square beside a figure that ties it to a mark — Books' Cash Flow summary keys. Decorative; the words beside it carry the meaning.",
+      "props": {
+        "slot": "chart/1–5 for a series",
+        "tone": "'neutral' (a balance) | 'success' (money in) | 'danger' (money out) for a direction"
+      },
+      "source": "Books Home (zohobooks_web). cash-flow.hbs #dot: 9px squares in #BCBCD1 / #1FC281 / #D64D5B; here 8 (space/4) with radius/xs, on roles."
+    },
+    {
+      "name": "TaskChecklist",
+      "category": "navigation",
+      "status": "stable",
+      "use": "Set-up tasks as vertical tabs: ticked tasks on the left, the open one's text, action and sub-tasks on the right. Books' Getting Started 'Let's get you up and running'.",
+      "props": {
+        "tasks": "{ id, title, description, action: { label, doneLabel }, done, subtasks?: { id, label, doneLabel, done }[] }[]",
+        "activeId / onActiveChange": "the open task",
+        "onAction / onSubtask": "the task's action, a sub-task's link",
+        "label": "names the task list"
+      },
+      "source": "Books Home (zohobooks_web). gs-tasks.hbs, home.scss:710-737 — the open tab's leading edge is a 3px primary bar; pending labels are link blue, done ones muted; the tick is success when done; the pane swaps the action for its done sentence. APG vertical tabs."
+    },
+    {
+      "name": "UpdateFeed",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Dated release notes down a timeline — a ring on a rule, the date, a heading, the note. Books' Recent Updates (What's New).",
+      "props": {
+        "entries": "{ id, date, title, children, emphasis? }[] — emphasis fills the ring (the first of a month)",
+        "more": "{ label, href } — Books' 'More Updates →' link (17 / 600, #0080FF), centred under the list"
+      },
+      "source": "Books Home (zohobooks_web). home.scss:3280-3449 styles Zoho's What's New HTML, now EXACTLY (7 Dec 2026): an 80%-wide centred column; a 1px #F1F1F1 rule from stacked left borders; a 30x20 white box shifted 17 left holding a 10px #268DDD ring (filled for a month's first entry), which also breaks the rule above each dot; text 51 right of the rule — date 15 #555, heading 22/35 600 #333, note 16/26 #000, with Books' paddings plus the 13px <p> margin, 50 under each entry."
+    },
+    {
+      "name": "HelpCard",
+      "category": "pattern",
+      "status": "stable",
+      "use": "A help card with an eyebrow, an optional question, copy and links that open in a new tab — Books' 'Help resources' and 'Video Tutorials' cards beside Recent Updates.",
+      "props": {
+        "art": "image URL across the top",
+        "eyebrow": "{ icon: currentColor mark, label } — 12/600 uppercase, 1px tracking",
+        "band": "boolean — put the eyebrow in the #FFF5F5 Video Tutorials band instead",
+        "title": "the 15/600 question",
+        "actions": "{ label, href, emphasis: 'primary' | 'link' }[] — each with Books' newtab glyph"
+      },
+      "source": "zohobooks_web application-recentupdates.hbs:6-33, home.scss:3286-3298: #FBFCFF, radius 12, 4px white border, 0 0 6px #E5EEFD, body padding 16.25; eyebrow #3F8CFB with a #2485E8 glyph; band #FFF5F5 / #B2343C with 10px top corners; primary #408DFB padding 10 radius 4.875; links #1C5BD9."
+    },
+    {
+      "name": "FilterDropdown",
+      "category": "form",
+      "status": "stable",
+      "use": "An inline filter — a muted label with a small caret — that opens a searchable option list overlaying the page. Books' Home 'All Locations' picker. Disable it where the filter does not apply.",
+      "props": {
+        "label": "the filter's accessible name ('Location')",
+        "options / value / onChange": "{ id, label }[], the selected id, its setter",
+        "disabled": "boolean — #F9F9FB, not-allowed, opens nothing",
+        "searchPlaceholder": "default 'Search'"
+      },
+      "source": "zohobooks_web home.hbs:27-45 (Common::AutoComplete over @zoho/ember-auto-complete), auto-complete.scss, layout.scss:3213-3243. The panel is ABSOLUTE under the trigger (6 below, min 220): it never takes a layout slot — the Home header jumped when the old Menu wrapper did. Panel #FFF, 1px #EBEAF2, radius 8, 0 4px 12px #D7D5E2; search 34 tall with a 14 #B0ADBD glyph; options 13 #4C526C, selected #E9EBF3 + blue tick, highlighted #408DFB / white. Combobox + listbox keyboard model."
+    },
+    {
+      "name": "TypingText",
+      "category": "feedback",
+      "status": "stable",
+      "use": "One line that types itself in over 3s — Zia's greeting on Zia's Summary. The full text is in the DOM from the first frame; reduced motion shows it whole. Single line only.",
+      "props": {
+        "as": "'h2' | 'h3' | 'h4' | 'p'",
+        "children": "the line"
+      },
+      "source": "zohobooks_web zf-zia.scss:115-130 `.typing-animation`: overflow hidden, nowrap, width 0 → 100% over 3s steps(40, end), no caret."
+    },
+    {
+      "name": "InsightCard",
+      "category": "pattern",
+      "status": "stable",
+      "use": "A Zia report card: an icon circle, title, description and period over a rule, then a chart panel beside up to three rich-text insights and a 'More Insights' link. Drops in at 3s, after the TypingText greeting.",
+      "props": {
+        "icon / periodIcon / insightsIcon": "currentColor marks (18 / 14 / 12)",
+        "title / description / period": "strings",
+        "chartTitle / chart": "the panel's title and content (ForecastChart, or a total + AgingBar)",
+        "insights": "InsightRun[][] — string | { text, as: 'strong' | 'date' | 'positive' | 'negative' }",
+        "bulb": "Books' multicolour bulb image",
+        "more": "{ label, onSelect }",
+        "animated": "default true — Books' 3s drop-in"
+      },
+      "source": "zohobooks_web ai-summary-dashboard-component.hbs, zf-zia.scss, dashboard.scss:954-963, reports-utils.js:153-193: card 1px #EBEAF2 radius 10 shadow-sm padding 20; 45 icon circle #FAFAFC; title 16/500; description 13 #4A4D63; panel radius 10 with the #FFF9FB → #F8FCFF sweep; insights 15 apart with 16 bulbs; date italic 600, positive 600 #197B55, negative 600 #C85022; entrance slideInFromTop 0.5s ease-in 3s."
+    },
+    {
+      "name": "ForecastChart",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A single-series monthly line with a dashed forecast — Zia's 'Forecasted Net Profit/Loss'. No y-axis by design (Books hides it); hover shows a rule, a dot and the value; a data table carries every value.",
+      "props": {
+        "actual / forecast": "{ label: 'Apr 2026', value }[] — the forecast's first point repeats the last actual",
+        "label": "accessible name",
+        "format": "(value) => string",
+        "delay": "ms before the line rises from zero (Books: 100ms after data)"
+      },
+      "source": "@zoho/zf-ember-charts MultiLineChart as zohobooks_web ai-summary-dashboard-component.ts:74-105 sets it: viewBox 500x200 meet, margins 20/30/40/60, #2762D9 at 3px, forecast dash 6, d3 curveMonotoneX (same tangents here), y ticks hidden (zf-zia.scss:135-137), x labels every third month as 11 / 9 two-liners in #999 over a #E4E4E4 axis at 20%, a 500ms sin in-out rise."
+    },
+    {
+      "name": "AgingBar",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Current vs Overdue as one bar with a legend of amounts — Zia's Total Receivables / Total Payables panels.",
+      "props": {
+        "segments": "{ id, label, value, tone: 'current' | 'overdue' }[]",
+        "label": "accessible name",
+        "format": "(value) => string"
+      },
+      "source": "@zoho/zf-ember-charts ComparatorbarChart, zohobooks_web ai-summary-dashboard-component.hbs:59-80: viewBox 350x25 xMinYMin, #F4F4F4 track 20 tall rx 4 at y 8, Current #2762D9, Overdue #B25F17, a 1s slide-in from the left; legend rows on 1px #EBEAF2 rules, 13x12 swatches, labels #6C718A, amounts 500."
+    },
+    {
+      "name": "ListIntro",
+      "category": "feedback",
+      "status": "stable",
+      "use": "What a module shows while it has no records at all: Books' intro (title, note, the uppercase primary action), then the module's life cycle art and 'In the … module, you can:' list. A filtered view with no rows uses ListTable's empty message instead.",
+      "props": {
+        "title / message": "the intro's h3 and its note",
+        "action": "{ label, onSelect } — Books' uppercase blue button",
+        "lifecycle": "{ title, image, image2x?, alt? } — 'Life cycle of …' over the workflow art",
+        "workflow": "{ title, items } — the 'you can' list with Books' tick-circled"
+      },
+      "source": "zohobooks_web common/empty-details.hbs + common/emptylist-workflow.hbs, txn-creation.scss .intro (75px 20px, 1px #E4E4E4 top), .intro-lifecycle (#FAFAFC, 1px #EBEDF6 top, 20 / 45 padding), .workflow-block (800, 1px #DDDDDD rule, 50 clear, 30px lines, list offset a quarter in); Bootstrap h3 1.75rem / h4 1.5rem at the 13px rem."
+    },
+    {
+      "name": "StatusRibbon",
+      "category": "data-display",
+      "status": "stable",
+      "use": "The status band across the top-left corner of a transaction's PDF view (Draft / Confirmed / Assembled…). Put it inside a `relative` document box.",
+      "props": {
+        "label": "the status as Books prints it",
+        "tone": "'draft' | 'open' | 'success' | 'accepted' | 'overdue' | 'error' | 'void' — Books' .ribbon-* classes"
+      },
+      "source": "zohobooks_web zb-txn-details.scss .ribbon / .ribbon-inner / .ribbon-draft (#94A5A6) / .ribbon-open (#268DDD) / .ribbon-success (#1FCD6D): a 96x94 clipped corner 5px outside the document, a 135 band rotated -45deg at 24 / -31, padding 3, white centred text."
+    },
+    {
+      "name": "EntityStatus",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Books' fold badge on an ERP details card — a sales contract's status, tucked over the card's top edge with a navy fold beside it. Absolutely positioned: the card must be relative.",
+      "props": {
+        "label": "string — the status as Books formats it ('Pending Approval')",
+        "tone": "draft · pending · approved · terminated · void (Expired / Rejected)"
+      },
+      "source": "zohobooks_web templates/components/common/erp/entity-status.hbs, erp.scss .summary-status-ribbon span (top -6, left 26, padding 6 10, radius 0 0 6 6, 0.5px tracking; :before a 6px border-bottom #21263C triangle at right -6), font-xs text-semibold white, utilities/badges.scss fills (.badge-draft #999, .badge-pending #EB6100, .badge-approved #31708F, .badge-danger #DB584B, .badge-void #777666) via Constants.BADGE_STATUS_CLASS.salescontract."
+    },
+    {
+      "name": "LineItemEditor",
+      "category": "form",
+      "status": "deprecated",
+      "use": "DEPRECATED 7 Dec 2026 — the user asked for every menu's lists and forms in the canon's own style; use ProductTable (CLAUDE.md 'Every list view…' / 'Every line-item table…'). Kept only so nothing breaks while it is retired. Was: Books' editable Item Table on a sales transaction form (quote, sales order): Item Details (item picker, then a description) · Quantity · Rate · [Discount] · Tax · Amount, a hover ✕ per row, Add New Row / Add Items in Bulk.",
+      "props": {
+        "items / onChange": "the rows — { key, itemId, description, qty, rate, discount, tax }[]",
+        "itemOptions / taxOptions": "ComboSelect options for the item and tax pickers",
+        "onPickItem": "(itemId) => Partial<LineItem> — fills rate, description, tax when an item is picked",
+        "showDiscount": "adds Books' per-line Discount column",
+        "accountOptions / invalidAccountKeys": "a purchase table's ACCOUNT column (bills): the accounts a row is booked to (`LineItem.account`), and rows to mark when one is missing",
+        "format": "(n) => string — the Amount column",
+        "invalidKeys": "rows to mark invalid (no item picked)",
+        "onBulkAdd": "Add Items in Bulk",
+        "title / titleTrailing": "the 48px label band ('Item Table') and anything at its end"
+      },
+      "source": "zohobooks_web components/line-item-table-light, txn-creation.scss .line-item-table (header 1px #EBEAF2 cells, uppercase 11px #6C718A, Item Details a third, Quantity / Rate / Discount an eighth, numbers right-aligned, Amount 600 black), the 'Add New Row' / 'Add Items in Bulk' pills (#F2F2F7, plus in #408DFB).",
+      "replacedBy": "ProductTable"
+    },
+    {
+      "name": "PricingItemEditor",
+      "category": "form",
+      "status": "stable",
+      "use": "Books' item table on a Sales Contract: Item Name (picker, then a description) · Unit · Pricing Method (Unit / Volume Pricing) · Start Quantity · End Quantity · Price. Volume pricing gives one row per quantity range with Add New Range; Add New Item / Add Items in Bulk under the table.",
+      "props": {
+        "items / onChange": "the rows — { key, itemId, description, unit, method: 'unit' | 'volume', tiers: { key, start, end, price }[] }[]",
+        "itemOptions / unitOptions": "ComboSelect options for the item and unit pickers",
+        "onPickItem": "(itemId) => { unit?, description?, price? } — fills the row when an item is picked",
+        "invalidKeys / invalidPrices": "item keys with no item, tier keys with no price — Books' 'Enter a valid Item Name' / 'Enter the Item Price'",
+        "onBulkAdd": "Add Items in Bulk",
+        "title": "the 48px label band — Books' 'Item Details'"
+      },
+      "source": "zohobooks_web templates/salescontracts/new.hbs #lineitems-section, templates/components/invoices/inv-lineitem.hbs isSalesContract (a unit price shows its range as a disabled 1 – 1; a volume item's ranges sit in a nested 125/125/160 table with a ✕ per range once there are two and 'Add New Range' under them), controllers/salescontracts/new.ts baseHeaderColumns and addPricingRange (the next range starts one past the last end). Cells, headers and pills are LineItemEditor's, so the two tables read as one family; the nested table becomes rowSpan cells so the columns stay on one grid."
+    },
+    {
+      "name": "SummaryTotals",
+      "category": "form",
+      "status": "deprecated",
+      "use": "DEPRECATED 7 Dec 2026 — the user asked for every menu's lists and forms in the canon's own style; use ProductTable (CLAUDE.md 'Every list view…' / 'Every line-item table…'). Kept only so nothing breaks while it is retired. Was: The grey totals box beside Customer Notes on a sales transaction form: Sub Total, Discount (% input), tax lines (CGST/SGST or IGST), Adjustment (input), and the Total row.",
+      "props": {
+        "subTotal / total": "formatted amounts",
+        "discount": "{ value, onChange, amount } — the % input and its deduction",
+        "taxes": "{ label, amount }[] — 'CGST9 (9%)'",
+        "adjustment": "{ value, onChange, amount }",
+        "totalLabel": "default 'Total ( ₹ )'"
+      },
+      "source": "zohobooks_web txn-creation.scss .total-section (#FAFAFC, radius 0.5rem, 20 / 15 padding), the discount and adjustment inputs at 140, the Total row 15px 600 above a 1px rule.",
+      "replacedBy": "ProductTable"
+    },
+    {
+      "name": "DocumentPreview",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A quote's, sales order's or purchase order's PDF view on its details page: org block, the title in capitals and number, Bill To, the date facts, the item table, totals, Notes and Terms & Conditions, with the corner StatusRibbon.",
+      "props": {
+        "ribbon": "{ label, tone } — the StatusRibbon",
+        "org": "{ name, lines }",
+        "title / number": "'Quote' / '# QT-000001'",
+        "billTo": "{ name, lines? }",
+        "billToLabel": "the address block's heading — 'Bill To' (default); a purchase order's 'Vendor Address'",
+        "deliverTo": "{ label, name, lines? } — a second address block (a purchase order's 'Deliver To')",
+        "meta": "{ label, value }[] — Quote Date, Expiry Date, Reference#…",
+        "lines": "{ key, name, description?, qty, rate, amount }[]",
+        "totals": "{ label, value, strong? }[]",
+        "notes / terms": "the footer blocks"
+      },
+      "source": "Books' Standard transaction template (zohobooks_web templates/estimates/details.hbs pdf view, zb-txn-details.scss .pcs-template): 720 sheet with the gs-box shadow, 28px uppercase title, # / Item & Description / Qty / Rate / Amount table, right-hand totals half. The table head uses the light list head band, not a template-specific dark band."
+    },
+    {
+      "name": "WhatsNext",
+      "category": "feedback",
+      "status": "stable",
+      "use": "Books' WHAT'S NEXT? banner above a transaction's document on its details page: the next step in words with one or two small buttons (Send Invoice / Mark As Sent, Record Payment) and optional notices above a rule (Credits Available … Apply Now).",
+      "props": {
+        "description": "the next step, in Books' words",
+        "primary": "{ label, onSelect, disabled? } — the small primary button",
+        "secondary": "{ label, onSelect, disabled? } — the outline button",
+        "learnMore": "{ label, href } — the #2098FF link after the description",
+        "notices": "lines above the rule",
+        "icon": "Books' gradient sprakle.svg",
+        "heading": "default \"WHAT'S NEXT?\""
+      },
+      "source": "zohobooks_web templates/invoices/list/details.hbs .border.rounded-lg.m-5.bl-4 (1px #EBEAF2, 4px start, 0.3rem, p-4 15px) around components/common/txn-next-action.hbs (sprakle icon-md, font-xs semibold heading, font-small description, text-dodgerblue Learn More, btn-sm primary + btn-outline)."
+    },
+    {
+      "name": "ReceiptPreview",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A payment's receipt sheet on its details page — Books' Standard payment receipt: org block, PAYMENT RECEIPT, the payment's facts beside the green Amount Received box, Received From, and the Payment for table.",
+      "props": {
+        "org": "{ name, lines }",
+        "details": "{ label, value }[] — Payment Date, Reference Number, Payment Mode, Amount Received In Words",
+        "amount": "{ label, value } — the green box",
+        "receivedFrom": "{ label, name, lines? }",
+        "paymentFor": "{ title, columns, rows } — the invoices the payment settled",
+        "footer": "{ label, value }[] — Over Payment",
+        "ribbon": "the StatusRibbon across the corner"
+      },
+      "source": "Books' Standard payment-receipt template (the PDF zohobooks_web templates/paymentsreceived/list/details.hbs embeds): Amount Received box #78AE54 with white text; page chrome shared with DocumentPreview."
+    },
+    {
+      "name": "ChoiceBand",
+      "category": "form",
+      "status": "stable",
+      "use": "Books' row of big radio cards — a title, a grey description and a circled tick — for a choice that decides the rest of the form: a price list's 'All Items' (Mark up or mark down the rates of all items) vs 'Individual Items' (Customize the rates of each item).",
+      "props": {
+        "label": "accessible name of the radiogroup",
+        "options": "{ value, title, description? }[]",
+        "value / onChange": "controlled",
+        "disabled": "the whole band"
+      },
+      "source": "zohobooks_web price-lists/new.hbs `.zb-radio-band` (zb-forms.scss): #F9F9FB card, 1px #EBEAF2, radius 8, padding 10 20 10 15, hover border #408DFB; tick-circled-filled 18px in #D7D5E2, #2762D9 when chosen; title 13 #212529, description 12 #6C718A."
+    },
+    {
+      "name": "ListTable",
+      "category": "data-display",
+      "status": "deprecated",
+      "use": "DEPRECATED 7 Dec 2026 — the user asked for every menu's lists and forms in the canon's own style; use Table (CLAUDE.md 'Every list view…' / 'Every line-item table…'). Kept only so nothing breaks while it is retired. Was: A Books module list (Items, Customers, Invoices…): Books' sticky grey header band, rules, hover and selected fills, a leading checkbox column for bulk actions, sortable headers, a primary name column that opens the record, muted inactive rows, and a headless compact mode for the list beside an open record.",
+      "props": {
+        "columns": "{ id, header, align?, sortable?, primary?, cell }[] — primary draws Books' link and opens the record",
+        "rows / rowKey": "data and its key",
+        "selection": "{ selected, onChange, allLabel, rowLabel? }",
+        "sort / onSortChange": "{ columnId, direction }",
+        "onRowClick / activeKey": "open a record; the open one is drawn selected",
+        "muted": "(row) => boolean — Books' inactive ink",
+        "headless": "hide the header band",
+        "empty": "ReactNode",
+        "columns[].subtext": "(row) => ReactNode — Books' grey second line under a cell (a price list's description)",
+        "rowActions / rowActionsLabel": "(row) => ReactNode — a trailing cell shown only while the row is hovered or focused (Price Lists' Edit | Mark as Inactive | Delete; a line-item grid's remove)"
+      },
+      "source": "zohobooks_web zb-tables.scss `.zi-table`, app-variables.scss:98-110: header #F9F9FB, 11px 600 uppercase 0.5px tracking #6C718A, 10 above and below; rules #EBEAF2; hover #F6F6FA; selected #F1F1FA; names in #1C5BD9.",
+      "replacedBy": "Table"
+    },
+    {
+      "name": "ListHeader",
+      "category": "navigation",
+      "status": "deprecated",
+      "use": "DEPRECATED 7 Dec 2026 — the user asked for every menu's lists and forms in the canon's own style; use PageHeader (CLAUDE.md 'Every list view…' / 'Every line-item table…'). Kept only so nothing breaks while it is retired. Was: The band above a Books module list: the view picker as the page title (\"All Items ⌄\") with its view list and \"+ New Custom View\", the right-hand actions, and — while records are selected — Books' raised bulk-action bar with select all, the bulk actions, the count badge and \"esc ✕\" (Escape clears).",
+      "props": {
+        "views / view / onViewChange": "the list's views",
+        "onNewView": "the view list's footer action",
+        "actions": "ReactNode — New, the ⋯ menu",
+        "bulk": "{ count, allSelected, onToggleAll, onClear, actions }",
+        "compact": "the narrow list beside an open record"
+      },
+      "source": "zohobooks_web common/list/entity-header-section.hbs, list-view-select.hbs, bulk-action-header.hbs, zb-layout.scss `.modern-ba-header` / `.selected-count-badge`: title 18 semibold #212529 with the #408DFB caret; bulk bar radius 8, three-layer shadow, 28px #EBF3FE count disc in #1A4291.",
+      "replacedBy": "PageHeader"
+    },
+    {
+      "name": "AgentCard",
+      "category": "pattern",
+      "status": "stable",
+      "use": "One AI agent in a settings list: its art, name with Deployed / Active / Inactive pills, description and View Details link, actions on the right, an optional pending-requests alert and an optional dotted footer row. Books' Settings → AI Integration → AI Agents.",
+      "props": {
+        "icon": "the agent's 65px art",
+        "name / description": "strings",
+        "badges": "{ label, tone: 'green' | 'blue' | 'orange' }[]",
+        "detailsLink": "{ label, onSelect } — after the description",
+        "actions": "ReactNode — Deploy, or Undeploy / Authorise + More",
+        "warning": "{ icon?, message, action? } — Books' pending-requests alert",
+        "footer": "ReactNode — schedule, documents",
+        "id": "Books' template name"
+      },
+      "source": "zohobooks_web templates/settings/ai/ziaagents/index.hbs, agent.scss .zia-agents-list: 900 wide, 1px #EBEAF2, radius 12, 0 2px 10px #1C233E0A, padding 15, rows 10 apart; 65 art in a 70 slot; name 14/500; pills 12px radius 4 padding 2.5/5 (green #D7F5E9/#095C3B, blue #E1EBFC/#1A4291, orange #FAE6D5/#6B3403); description 13 #6C718A; alert #FFF4DC with a #FFE69C edge and #664D03 text, radius 8; footer on a dotted #DFE0EB rule."
+    },
+    {
+      "name": "VendorCard",
+      "category": "pattern",
+      "status": "stable",
+      "use": "A bring-your-own-key AI provider: its logo on a plate, name with an Active badge once connected, description and actions. Books' Settings → AI Integration → Setup.",
+      "props": {
+        "logo": "the provider's logo, drawn at 40",
+        "name / description": "strings",
+        "active / activeLabel": "connected — shows the badge",
+        "actions": "ReactNode — Setup Now, or Edit API Key / Delete, or Configure Agent / More"
+      },
+      "source": "zohobooks_web templates/settings/ai/setup.hbs, settings.scss .ai-vendor-container / .ai-logo-container: 900 wide, padding 20, gap 12, 1px #E3E7EF, radius 12, 0 2px 10px #1C233E0A; a 60 plate (#FAFAFC, 1px #E9EAF5, radius 10) with a 40 logo; name 14 regular; Active 11/500 #198754 on #E8F7F1, padding 1/5, radius 3; description 12 #6C718A."
+    },
+    {
+      "name": "StepStrip",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The numbered steps across the top of a wizard dialog, the current one filled. Books' Agent Deployment dialog.",
+      "props": {
+        "steps": "string[]",
+        "current": "1-based",
+        "label": "accessible name"
+      },
+      "source": "zohobooks_web ziaagent-deploy-modal.hbs .widget-hr.ziaagent-deploy-steps, layout.scss .rounded-number / .widget-hr, agent.scss: 24 circles (1px #D1D1DB, number #4A4D63), current filled #084298 with a white number and a semibold label, labels #181C2E, 30px #D1D1DB rules 15 either side; an <ol> with aria-current=step."
+    },
+    {
+      "name": "ChatThread",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A short user ↔ agent exchange in a dialog: the user's message as a bubble, the agent's reply as text. Books' Agent Execution History.",
+      "props": {
+        "turns": "{ id, query?, message }[]",
+        "label": "accessible name"
+      },
+      "source": "zohobooks_web templates/settings/ai/ziaagents/details.hbs, agent.scss .agent-msg-user: a #FAFAFC panel, 1px #E9EAF5, radius 10, padding 20/10; the user bubble #EBF2FC, radius 10, padding 12/16, max 80%, 100 from the start."
+    },
+    {
+      "name": "DashboardFooter",
+      "category": "pattern",
+      "status": "stable",
+      "use": "The band that ends Books' Home tabs: an announcements carousel (arrows, dots) beside three columns of product / help / quick links, the helpline and the copyright. Full-bleed; `flush` drops the 50px gap above it (Recent Updates).",
+      "props": {
+        "announcements": "FooterAnnouncement[] — { id, art?, title, description, descriptionLink?, narrow?, device?: { phone, qr, qrAlt, link }, extra?, link?: { label, href, uppercase?, badge? } }",
+        "columns": "{ title, links: { label, href? | onSelect? }[] }[]",
+        "helpline": "{ icon, hours: FooterRun, line: FooterRun, languages? } — a FooterRun is { before, strong, after? }",
+        "copyright": "string",
+        "flush": "boolean"
+      },
+      "source": "zohobooks_web dashboardfooter.hbs, dashboard-footer-announcements.hbs/.js, home.scss:2341-2493: #F9F9F9 under a dashed #E0E0E0 edge; carousel white (#FAFAFC on hover), min 572, padding 45 45 30, #F2F2F2 arrow tabs (#8D99AE glyph, radius 10) 19 outside its edges, dots 35 from the bottom (current a 12x5 #0091FF pill, others 5px #8CCDFF at 50%); links on #FCFCFC with padding 40 30 20, 13 semibold uppercase #444 headings, #888 links; helpline with #222 bold figures; copyright 11 #888."
+    },
+    {
+      "name": "PromptStrip",
+      "category": "feedback",
+      "status": "stable",
+      "use": "A slim tinted strip inviting one action — a glyph, a line, a button, a dismiss. Books' Home \"Love using Zoho Books? Share your feedback with us!\" strip.",
+      "props": {
+        "icon": "18px currentColor mark",
+        "title": "string — also the region's name",
+        "action": "ReactNode — a primary Button",
+        "onDismiss / dismissLabel": "the close glyph and its label (also its tooltip)"
+      },
+      "source": "zohobooks_web templates/home/dashboard.hbs:1080-1097: .bg-faded-blue #F3F6FD, radius 6, py 5, mb 20; star 18 at 20 in; 16/500 line 10 after it; the CTA 150 after that; a 12 close glyph in #3E3E3E at the end."
+    },
+    {
+      "name": "ReactionPicker",
+      "category": "form",
+      "status": "stable",
+      "use": "A row of large emoji tiles for rating an experience (a radio group). Books' feedback dialog: Could be better / Good / Excellent.",
+      "props": {
+        "reactions": "{ id, label, sprite }[] — sprite is Books' 120-frame strip (sad.png / peace.png / cool.png)",
+        "value / onChange": "the chosen id (null = none)",
+        "label": "the group's accessible name"
+      },
+      "source": "zohobooks_web zb-feedback-modal.hbs, dashboard.scss:1797-1849: 114 white tiles, 1px #EBEAF2 (#D7D5E2 on hover), radius 6, a 72 sprite frame that rolls on hover (3s steps(120)); chosen = 120, 2px #3286FB, a white-to-#FDF5B7 radial glow and a 20px #3286FB tick badge."
+    },
+    {
+      "name": "ToolButton",
+      "category": "action",
+      "status": "stable",
+      "use": "Books' secondary button (#F5F5F5 on #DDDDDD, radius 6, 32 tall) — a report header's glyph buttons, 'Export ▾', the Reports Center kebab; tone='primary' for Books' #408DFB button ('Create New Report').",
+      "props": {
+        "icon": "currentColor mark, 13px",
+        "label": "text; without it the button is a 32px square (give aria-label)",
+        "caret": "Books' dropdown triangle",
+        "tone": "'secondary' | 'primary'"
+      },
+      "source": "zohobooks_web bt-buttons.scss .btn-secondary, app-variables.scss --zf-btn-secondary-* (#f5f5f5 / #ddd, hover #f8f8f8 / #c6c6c6)."
+    },
+    {
+      "name": "HeaderBand",
+      "category": "pattern",
+      "status": "stable",
+      "use": "A module's title band: title left, a centred search well, actions right — Books' Reports Center header.",
+      "props": {
+        "title": "string",
+        "search": "{ placeholder, value, onChange, label? } — centred 300x40 well that grows to 350 on focus",
+        "actions": "ReactNode"
+      },
+      "source": "zohobooks_web templates/reports/index.hbs reusing layout.scss .settings-dboard-header: white, 1px #F1F1FA, radius 0 0 16 16, 72 tall, 20px title at 500, #F6F6FA search with Books' blue glyph beside the centred placeholder."
+    },
+    {
+      "name": "CardNav",
+      "category": "navigation",
+      "status": "stable",
+      "use": "A navigation card: a list of views then one titled group with an action — Books' Reports Center left column (Home, Favorites, Shared/My/Scheduled Reports, FOLDER).",
+      "props": {
+        "label": "accessible name",
+        "items / group.items": "{ id, label, icon }[] — 16px currentColor glyphs",
+        "group": "{ title, action?, items }",
+        "currentId / onSelect": "the current view and its setter"
+      },
+      "source": "zohobooks_web quick-navigation-for-reports.hbs, reports.scss .reports-tab-column: 250 wide, 1px #EBEDF6, radius 10, 0 5px 10px #F1F1FA; rows 13px padding 9 6 radius 6, glyphs #A5ADB0 (blue when current), current row #F1F1FA at 500; FOLDER 12/500 uppercase #6C7184."
+    },
+    {
+      "name": "ReportList",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A card listing reports — name with a favourite star, folder, created by, last visited — with a count pill and an empty state. The row opens the report.",
+      "props": {
+        "title": "the view's name",
+        "rows": "{ id, name, folder, createdBy, lastVisited?, favourite }[]",
+        "showFolder": "the Folder column (All Reports, Favorites)",
+        "onOpen / onToggleFavourite": "(id) => void",
+        "empty": "ReactNode for no rows"
+      },
+      "source": "zohobooks_web templates/reports/index.hbs, report-row-item.hbs, reports.scss .reports-home-container: #F9F9FB header band with 12px uppercase #6C718A labels, 13/500 #1C5BD9 names, #CBCBCB / #E78844 stars (Books' zfi-star-empty / solid-star), count pill #EBF3FE / #288CF2; widths 36/22/20/26%."
+    },
+    {
+      "name": "ReportToolbar",
+      "category": "pattern",
+      "status": "stable",
+      "use": "A report's header: the report-list button, the folder breadcrumb over the name • period, the action buttons, and the close cross.",
+      "props": {
+        "folder": "{ label, onSelect }",
+        "title / period": "strings",
+        "onMenu / menuOpen": "the report-list sidebar",
+        "actions": "ToolButtons in Books' order",
+        "onClose": "() => void"
+      },
+      "source": "zohobooks_web templates/reports.hbs .reportslider + new-criteriatab.hbs: 70 tall; Books' pagetips-menu glyph; 12px #4C526C breadcrumb; 15/500 title, 5px dot, 12px period; a #E0E0E0 rule then Books' #FE4242 close-icon 20 from the edge."
+    },
+    {
+      "name": "FilterBar",
+      "category": "form",
+      "status": "stable",
+      "use": "A report's filter row — 'Filters :', FilterChips, More Filters and Run Report.",
+      "props": {
+        "children": "FilterChip elements",
+        "more": "{ label, onClick(anchor), active? }",
+        "run": "Run Report — a primary SplitButton"
+      },
+      "source": "zohobooks_web report-fields-tab.hbs, reports.scss .reporttab-container / .filterbar: white with a 1px #EBEAF2 rule, Books' zfi-filter glyph, chips 5 apart, Books' blue plus-circled-filled-thin on More Filters."
+    },
+    {
+      "name": "FilterChip",
+      "category": "form",
+      "status": "stable",
+      "use": "One report filter: a fixed prefix ('Report Basis :') or a choosable field ('Date Range ⌄ :') before its value ('This Year ⌄'); each part opens its own menu.",
+      "props": {
+        "prefix": "string",
+        "field / value": "{ text, label, onOpen(anchor), open? }",
+        "wide": "Books' 134px select box"
+      },
+      "source": "zohobooks_web reports.scss .filterbar .filter-item: #F6F6FA fill and border, #0080FF border on hover, radius 6, padding 5 12, 14px."
+    },
+    {
+      "name": "ReportTools",
+      "category": "action",
+      "status": "stable",
+      "use": "The view tools at the end of a report's Table View strip — Compare With, Customize Report Columns (with a count), the gear.",
+      "props": {
+        "tools": "{ id, icon, label?, value?, count?, ariaLabel?, onOpen(anchor), open? }[]"
+      },
+      "source": "zohobooks_web report-format-customization.hbs, reports.scss .format-item: 14px grey glyphs, 1px #D3DCE4 rules between tools, muted 'Compare With :' before a 500 value, light-blue count pill."
+    },
+    {
+      "name": "ReportSheet",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A report's printed body: the centred title block (org, name, basis, period) over a statement table (sections, linked accounts, totals, grand totals with the double rule) or a plain table with totals; Books' empty message when there are no rows.",
+      "props": {
+        "org / title / basis / period": "the title block",
+        "columns": "{ label, align? }[]",
+        "rows": "SheetRow[] — section | account | total | grand | line | plain",
+        "total": "totals for a table",
+        "layout": "'statement' | 'table'",
+        "body": "replaces the table (Chart View)",
+        "onLink": "a linked cell was followed"
+      },
+      "source": "zohobooks_web reports/common/table-header.hbs, reports.scss .financial-comparison: 60% min width, #F9F9FB header band, 14px cells, sections 600, accounts and amounts #1C5BD9, totals 600 on #EBEAF2 rules, the last grand total 3px double #C6C6C6; 'There are no transactions during the selected date range.'"
+    },
+    {
+      "name": "ReportChart",
+      "category": "data-display",
+      "status": "stable",
+      "use": "A report's Chart View: X-axis / Y-axis pickers, Set target and the chart type (bar, line, pie) over a plot with a hover tooltip and a data table; 'No data found.' on an empty grid.",
+      "props": {
+        "x / y": "{ value, options, onChange }",
+        "kind / onKindChange": "'bar' | 'line' | 'pie'",
+        "data": "{ label, value }[]",
+        "format": "(value) => string",
+        "target / onTargetChange": "a dashed target line"
+      },
+      "source": "zohobooks_web templates/components/reports/chart-view.hbs, chart-view.ts: a bordered panel with a #F8F9FA header band, Books' set-goals and chart-bar/line/pie glyphs; the plot per the dataviz skill (thin 4px-rounded bars, 2px line, 8px markers, recessive grid, '5 K' ticks in #999)."
+    },
+    {
+      "name": "ReportsSlider",
+      "category": "overlay",
+      "status": "stable",
+      "use": "The report list a report opens from its ☰: search, every folder as a disclosure with its reports, the current one highlighted.",
+      "props": {
+        "open / onClose": "visibility",
+        "folders": "{ id, name, reports: { id, name }[] }[]",
+        "currentId / onSelect": "the current report and navigation"
+      },
+      "source": "zohobooks_web components/reports/common/reports-slider.hbs, reports.scss .reports-navbar: white, 0 0 6px 1px #E0E0E0, 'Reports' 20/600 with Books' red close, 'ALL REPORTS' 12/600 uppercase, Books' folder glyph, the current folder open."
+    },
+    {
+      "name": "CustomizePanel",
+      "category": "pattern",
+      "status": "stable",
+      "use": "Books' report criteria panel that replaces a report: Customize Report (vertical tabs) or Create Custom Report (numbered steps), with its action row.",
+      "props": {
+        "title / onClose": "the header and Books' red close",
+        "tabs / value / onChange": "the sections",
+        "variant": "'side' (Customize Report) | 'steps' (Create Custom Report)",
+        "actions": "Run Report / Save as Custom Report / Cancel, or Previous / Next / Save Custom Report / Cancel"
+      },
+      "source": "zohobooks_web templates/components/reports/report-customization.hbs, new-criteriatab.hbs, reports.scss .criteria-*: 200px #F6F8F9 tab column, 3px #0088CC active bar, #DADADA rule, action row 0 0 6px 1px at 5%."
+    },
+    {
+      "name": "ColumnPicker",
+      "category": "form",
+      "status": "stable",
+      "use": "Show / Hide Columns: available and selected lists; add, remove, drag or Alt+arrow to reorder; locked key columns.",
+      "props": {
+        "columns": "{ id, label, group?, locked? }[]",
+        "selected / onChange": "the shown column ids, in order"
+      },
+      "source": "zohobooks_web draggable-supported-field.hbs, settings.scss .customview-creation: 330-tall lists in 1px #DADADA, Books' arrow_circled between."
+    },
+    {
+      "name": "TokenSelect",
+      "category": "form",
+      "status": "stable",
+      "use": "A multi-select that shows its choices as removable chips, with a grouped listbox: Email Recipients, the share picker.",
+      "props": {
+        "options": "{ value, label, description?, group? }[]",
+        "value / onChange": "the chosen values",
+        "bare": "drop the border when it sits inside another control",
+        "inline": "a blank inside a sentence: dashed underline, chips with ×, a caret inside it; the input is read-only"
+      },
+      "source": "zohobooks_web common/multi-autocomplete (ember-power-select multiple): chips with x, grouped options."
+    },
+    {
+      "name": "SharePermissions",
+      "category": "pattern",
+      "status": "stable",
+      "use": "Who a custom report is shared with: Only Me / Selected Users and Roles / Everyone, a user/role picker with a permission, and the Access Details table.",
+      "props": {
+        "sharedWith / onSharedWithChange": "the mode",
+        "users / roles": "who can be picked",
+        "entries / onEntriesChange": "{ id, kind, permission }[]"
+      },
+      "source": "zohobooks_web reports/share-permissions-modal.hbs, common/share-list.hbs: radio cards on #FAFAFC, 'Select at least one user or role.'"
+    },
+    {
+      "name": "ScheduleList",
+      "category": "data-display",
+      "status": "stable",
+      "use": "Scheduled Reports: report, frequency, scheduled by, next run, recipients, Active / Inactive, file format; a row opens its schedule.",
+      "props": {
+        "rows": "ScheduleRow[]",
+        "onOpen": "edit a schedule"
+      },
+      "source": "zohobooks_web reports/index/scheduledlist.hbs, schedulelist-rowitem.hbs: Books' #F9F9FB header band, #EBEAF2 row rules."
+    },
+    {
+      "name": "PrintArea",
+      "category": "overlay",
+      "status": "stable",
+      "use": "Prints (or saves as PDF) only its children: the report alone, laid out per Report Layout (paper, orientation, page numbers).",
+      "props": {
+        "open": "mount the print copy",
+        "autoPrint / onDone": "open the print dialog and report when it closes",
+        "documentTitle": "the saved file's name",
+        "paper / orientation / pageNumbers": "@page size and counter"
+      },
+      "source": "Books' report PDF export / Print (export-report-btn.hbs, reports-export-preference.hbs) rendered with the browser's print path; scale.css hides every other body child in print."
+    },
+    {
+      "name": "PreferenceRow",
+      "category": "form",
+      "status": "stable",
+      "use": "One labelled setting on a Books preferences page (Organization Profile): the label in a 3/12 track, the control in 6/12, a red label for required fields and Books' ? tooltip for help.",
+      "props": {
+        "label / required / help": "the label, Books' red required label + asterisk, the ? tooltip text",
+        "htmlFor": "point the <label> at a native control",
+        "span": "'control' (col-lg-6) | 'wide' (col-lg-9)",
+        "spacing": "'settings' (25 between rows, default) | 'txn' (a transaction form's .row.form-group — 13)",
+        "children": "the control, or ({ labelId }) => control for aria-labelledby"
+      },
+      "source": "zohobooks_web templates/settings/orgprofile.hbs `.form-group.row` (col-lg-3 / col-lg-6, 30px gutter, mb 25), `col-form-label` 13 / 1.6 6px down, layout.scss `.required` #D6141D, ember-tooltip-popover tooltip #21263C / white 12 / radius 6 / max 250."
+    },
+    {
+      "name": "FieldInput",
+      "category": "form",
+      "status": "stable",
+      "use": "A Books form text field (or textarea with `multiline`) for Books-exact preference pages: 34 tall, #D7D5E2 border, radius 6, blue focus glow, red when invalid, #F9F9FB when disabled.",
+      "props": {
+        "value / onChange": "controlled string",
+        "invalid / disabled / required": "states",
+        "multiline / rows": "textarea",
+        "type / placeholder / maxLength / id / ariaLabel / ariaLabelledby": "the usual",
+        "prefix / suffix": "ReactNode — Books' .input-group addon boxes joined to the field: a currency or a search glyph before, '%' after"
+      },
+      "source": "zohobooks_web app-variables.scss --zf-form-input-* (34px, padding 5px 8px, #D7D5E2, radius 6, focus #408DFB + 0 0 0 3px rgba(64,141,251,.16), invalid #F7525A + red glow, placeholder #838195), bt-variables $input-disabled-bg #F9F9FB."
+    },
+    {
+      "name": "ComboSelect",
+      "category": "form",
+      "status": "stable",
+      "use": "A Books form select with search: Industry, Fiscal Year, Language, Time Zone, Date Format. Groups, a clear button, and `creatable` to keep typed text (Books' TypeAhead). `inline` renders the list in flow for fields inside a scrolling popover or dialog.",
+      "props": {
+        "options": "{ value, label, group? }[]",
+        "value / onChange": "controlled",
+        "placeholder": "default 'Select'",
+        "creatable / clearable / disabled / invalid / inline": "behaviours",
+        "ariaLabel / ariaLabelledby / id / required": "naming"
+      },
+      "source": "zohobooks_web Common::AutoComplete / Common::TypeAhead over @zoho/ember-auto-complete (auto-complete.scss, zf-autocomplete-util): a .form-control trigger with the 10x9 ac-down-open-mini caret (#838195, blue and turned up while open); the list 6 below, >=220 wide, #FFF / 1px #EBEAF2 / radius 8 / 0 4px 12px #D7D5E2, a 34px Search field, options 13 #4C526C, selected #E9EBF3 + blue tick, highlighted #408DFB / white."
+    },
+    {
+      "name": "PrefAlert",
+      "category": "feedback",
+      "status": "stable",
+      "use": "An in-page alert on a Books settings form: `info` with Books' filled ⓘ, or `danger` listing the form's errors on Save (announced).",
+      "props": {
+        "tone": "'info' | 'danger'",
+        "items": "danger: the messages",
+        "children": "the text"
+      },
+      "source": "zohobooks_web zb-layout.scss .alert-info (#EBF3FE, icon #408DFB) / .alert-danger (#FEEDEE), Common::FormAlertError; radius 10 (rounded-xlg), padding 1rem (13)."
+    },
+    {
+      "name": "LogoUpload",
+      "category": "form",
+      "status": "stable",
+      "use": "Pick an organization logo: `widget` (Organization Profile — dashed box, then preview with delete) or `box` (Branding). Reads the file in the browser, enforces Books' types (gif/jpeg/png/bmp) and 1MB limit with Books' messages, supports drag and drop.",
+      "props": {
+        "src / onUpload(dataUrl, file)": "the logo and its setter",
+        "onRemove": "widget: the delete glyph (confirm in the handler)",
+        "onError": "Books' 'Maximum file size allowed is 1MB…' / 'File types with extension x are not supported.'",
+        "variant / label / accept / maxBytes": "skin and rules"
+      },
+      "source": "zohobooks_web Common::FileUploadWidget upload-widget-small (layout.scss:5675-5830: 250x80 dashed #D7D5E2 radius 6, hover #408DFB, glyph #838195 -> #2762D9; preview 250x120 with zfi-delete), Branding .item-img-container (100 tall, #FBFBFB, dashed #DDDDDD, radius 10, blue upload-mini label), drag-upload.js / fileupload-validation.js messages."
+    },
+    {
+      "name": "ThemeSelection",
+      "category": "form",
+      "status": "stable",
+      "use": "Books' Branding → Appearance (Dark Pane / Light Pane preview cards) and Accent Color (Blue / Green / Red / Yellow swatches). Pair with data-appearance / data-accent on <html> (src/canon/tokens/books-theme.css) to repaint the app.",
+      "props": {
+        "appearance / onAppearanceChange": "'dark' | 'light'",
+        "accent / onAccentChange": "'blue' | 'green' | 'red' | 'yellow'",
+        "note": "the 'Note: These preferences will be applied …' line"
+      },
+      "source": "zohobooks_web components/settings/branding/theme-selection.hbs + unified-theme.scss .unified-theme-selection: 165x110 cards (40 sidebar #21263C/#F7F7FE with a 14px accent bar 33 down, 2px #E6E7EC borders, moon/sun glyph #BCBCCA -> accent, 11/600 uppercase label), 2px accent ring at radius 12; swatches 30x30 radius 6 in a 1.5px ring, the chosen one opens to '✓ Name'; accents #408DFB / #22B378 / #F7525A / #FD9134 (UnifiedThemeHash)."
+    },
+    {
+      "name": "ModuleNav",
+      "category": "navigation",
+      "status": "stable",
+      "use": "The dark column a module puts IN PLACE of the main sidebar when it takes the whole app over — Books' Documents ('← Back', the 23px title, All Documents, INBOXES, Folders with search / + / cog menus, Trash pinned at the foot). Not a second rail beside Nav: AppShell's nav slot gets this instead of Nav while the module is open.",
+      "props": {
+        "title": "the 23px module title; also names the landmark",
+        "back": "{ label, icon, onSelect } — Books' '← Back' link",
+        "entries": "rows ({ id, label, icon?, badge?, menu? }), { type: 'header', label, actions?, content?, tall? }, { type: 'divider' }, { type: 'note', content }",
+        "footer": "rows pinned under the scrolling list (Trash)",
+        "currentId / onNavigate": "the current row (primary pill) and the row click"
+      },
+      "source": "zohobooks_web templates/documents.hbs (.tab-column.nav-column.doc-tab), routes/documents.js hideNavPane(), layout.scss .nav-column (.header 84, .title 15 in / p 23px, .back-link 20 / 6), unified-theme.scss .doc-tab (rows 203 x 30, 5/5/5/7, radius 8, 2px apart, --sidebar-bg #21263C, --hover-bg, active --primary-color), document-tab.scss .nav-header.nav-link (1px #DCDBDB), .folder-section 50 high, .divider 15px."
+    },
+    {
+      "name": "FloatingDock",
+      "category": "action",
+      "status": "stable",
+      "use": "A small control surface the user can drag anywhere on the page — a view switch or mode toggle that would otherwise sit in the way of the content under it. Starts at the bottom-end corner.",
+      "props": {
+        "label": "string — names the dock; the grip announces as 'Move <label>'",
+        "children": "the controls (a Segmented, a Button)",
+        "className": "string"
+      },
+      "source": "No md — nothing in design-refs measures a movable panel. Surface, border/default, radius/lg and shadow/popover borrowed from Menu; the drag-handle glyph and focus ring from ReorderList. Drag is the pointer's shortcut: the grip is a real button and the arrow keys move the dock (Shift = larger step) with a polite live region. setPointerCapture, not HTML5 draggable. Clamped inside the viewport on drag, keys and resize."
+    },
+    {
+      "name": "DropZone",
+      "category": "form",
+      "status": "stable",
+      "use": "Makes whatever it wraps a file drop target — Books' DragUpload around the Documents Files inbox's 'Drag & Drop Files Here' box. It adds only the drop (and a 2px focus-ring outline while files are over it); picking files stays with the wrapped content's own button. Use Upload instead when you need the file list, progress and retry.",
+      "props": {
+        "onFiles": "(files: File[]) => void — the dropped files within maxBytes",
+        "onReject": "(files: File[]) => void — the ones over it",
+        "maxBytes": "number — Books' 10485760 for Documents",
+        "label": "names the drop region (role=group)",
+        "disabled / className / children": ""
+      },
+      "source": "zohobooks_web components/common/drag-upload (Common::DragUpload wrapping components/documents/inbox-intro.hbs); the drop outline is the canon's focus ring rather than Books' full-page overlay."
+    },
+    {
+      "name": "DetailsMenuBar",
+      "category": "action",
+      "status": "stable",
+      "use": "The action bar under a record's details header (Edit, Send, Share, PDF/Print, ⋯). Put ordinary Buttons and menu triggers inside it: every non-primary Button draws as Books' flat menu item, with a 20px rule between neighbours.",
+      "props": {
+        "label": "string — the toolbar's accessible name",
+        "children": "the actions, in Books' order",
+        "className": "string"
+      },
+      "source": "zohobooks_web components/common/details/actions-menu-bar.hbs; zb-layout.scss .details-menu-bar / .details-menu-item: 40px #F7F8FC bar, 1px #E9EAF5 bottom, 0 2px 4px rgba(33,38,60,.03); items 29 tall, padding 5×7, 13px #222536, 14px #565A70 glyph; hover white + 1px #D6D9E4, radius 5, glyph #21263C; li.separationline 20px #DFE0EB."
+    }
+  ]
+}
