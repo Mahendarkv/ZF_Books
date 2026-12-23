@@ -162,6 +162,8 @@
      not on the 2px step scale, so it becomes a named token instead of an
      arbitrary value at the call site. */
   --zf-chrome-rail: 220px;                 /* md §2.20.6 */
+  --zf-chrome-conn-tile: 128px;            /* Figma 1459:1381 — the card's service tile */
+  --zf-chrome-conn-card: 244px;            /* Figma 1459:1381 — My Connections card */
   --zf-chrome-rail-collapsed: 72px;
   /* 48, and the bar's box is 48 too. There used to be a second `-box` token at
      49, because zf-top-bar.md §2.1's bottom edge was additive: at 48 with
@@ -1275,6 +1277,8 @@
   --spacing-icon-xl: var(--zf-icon-xl);
 
   --spacing-rail: var(--zf-chrome-rail);
+  --spacing-conn-card: var(--zf-chrome-conn-card);
+  --spacing-conn-tile: var(--zf-chrome-conn-tile);
   --spacing-rail-collapsed: var(--zf-chrome-rail-collapsed);
   --spacing-topbar: var(--zf-chrome-topbar);
   --spacing-topbar-brand: var(--zf-chrome-topbar-brand);

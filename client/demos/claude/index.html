@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  Books' animated Claude demos (zohobooks_web app/utils/mcp-claude-demo.js and
+  app/styles/mcp-claude-demo.scss, compiled), one scene per idea in Home's
+  "See What You Can Do" dialog. Copied verbatim from the zoho_mcp branch.
+
+  This is an ANIMATION ASSET, like a video: it draws Claude's own interface in
+  Claude's own colours, so it is not built from canon tokens and is framed by
+  the canon's EmbedFrame component rather than composed from canon parts.
+
+  ?scene=dashboard|ask|transaction|overdue|cashflow|quote|expenses
+  &service=Zoho Books   (the product name the scenes print)
+  &label=...            (the scene's accessible description)
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude demo</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="./claude-demo.css" />
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+      /* The frame sets the size; the canvas fills it and scales itself to the width. */
+      body > .cl-media { height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="cl-media" id="media"></div>
+    <script type="module">
+      import { createClaudeDemo } from './claude-demo.js';
+
+      const params = new URLSearchParams(location.search);
+      const media = document.getElementById('media');
+      const demo = createClaudeDemo(media, {
+        scene: params.get('scene') || 'dashboard',
+        serviceName: params.get('service') || 'Zoho Books',
+        label: params.get('label') || '',
+      });
+
+      // As Books' McpIdeaDemo does: play while shown, show the finished frame
+      // without motion when reduced motion is asked for, pause with the tab hidden.
+      const play = () => {
+        const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        demo.start({ still });
+      };
+      document.addEventListener('visibilitychange', () => (document.hidden ? demo.stop() : play()));
+      window.addEventListener('pagehide', () => demo.destroy());
+      play();
+    </script>
+  </body>
+</html>

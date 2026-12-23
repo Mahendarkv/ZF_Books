@@ -174,7 +174,7 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
         groups: [{
           id: 'developer', title: 'Developer Data', tone: 'orange', icon: 'build',
           links: ['Widgets', 'Incoming Webhooks', 'Connections', 'API Usage', 'Signals',
-            'Data Management', 'Deluge Components Usage', 'Web Forms', 'Sandbox'].map(link),
+            'Data Management', 'Deluge Settings', 'Web Forms', 'Sandbox'].map(link),
         }],
       },
     ],
