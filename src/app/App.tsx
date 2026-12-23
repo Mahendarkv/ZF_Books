@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ToastProvider } from '@canon';
-import { Books } from './screens/Books';
 import { Settings } from './screens/Settings';
 import { DreSettings } from './screens/DreSettings';
 
@@ -10,8 +9,8 @@ import { DreSettings } from './screens/DreSettings';
  * `AppShell` in the canon, because where the rail, the bar and the body sit
  * relative to each other is a design decision, not a scaffolding one.
  *
- * DRE CONSOLE: `#/dre` opens the DRE Console — Deluge Settings, Connections and the
- * Function editor — in place of Books.
+ * DRE CONSOLE BRANCH: the DRE Console (Deluge Settings, Connections, Function editor)
+ * is the default screen here. `main` keeps Books as the default.
  *
  * ONE DEEP LINK: `#/settings/<page-id>` opens Settings straight onto a page —
  * `#/settings/sales-orders` and `#/settings/quotes` are the submodule-mapping
@@ -27,8 +26,6 @@ export function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
-  if (hash === '#/dre') return <DreSettings />;
-
   const match = SETTINGS_HASH.exec(hash);
   const page = match?.[1];
   const tab = match?.[2];
@@ -39,5 +36,5 @@ export function App() {
       </ToastProvider>
     );
   }
-  return <Books />;
+  return <DreSettings />;
 }
